@@ -3,7 +3,8 @@ name: XAU Gold Cloud Paper Agent
 on:
   workflow_dispatch:
   schedule:
-    - cron: "*/5 * * * *"
+    # Offset from minute 0; same 5-minute cadence as Crypto Paper Agent.
+    - cron: "2-59/5 * * * *"
   push:
     branches: [main]
     paths:
@@ -24,6 +25,7 @@ concurrency:
 jobs:
   scan-and-publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
