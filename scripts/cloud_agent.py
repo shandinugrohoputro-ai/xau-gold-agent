@@ -285,20 +285,6 @@ def main():
     state["equity_idr"]=state["equity_idr"]
     state["cash_idr"]=state["equity_idr"]-(state["position"]["margin_idr"] if state.get("position") else 0)
     state["total_pnl_idr"]=state["equity_idr"]-state["starting_capital_idr"]
-    out={"version":3,"symbol":CFG["symbol"],"updated_wib":state["updated_wib"],"scan_status":"SUCCESS","next_scan_wib":next_scan.strftime("%Y-%m-%d %H:%M:%S"),"takeshi":takeshi,
-      "price":price,"price_time":dt.isoformat(),"equity_idr":state["equity_idr"]+unreal*float(CFG["usd_idr"]),
-      "cash_idr":state["cash_idr"],"total_pnl_idr":state["total_pnl_idr"]+unreal*float(CFG["usd_idr"]),
-      "position":{**state["position"],"unrealized_pnl_idr":unreal*float(CFG["usd_idr"])} if state.get("position") else None,
-      "trades":closed[-500:],"stats":stats,"analytics":analytics(closed),
-      "decision":{"status":decision["status"],"score":decision["score"],"summary":decision["summary"],
-       "market_agent":"Multi-timeframe trend & momentum","evaluator":"Closed-candle confluence scorer",
-       "risk_agent":action,"side":decision.get("side"),"reasons":decision.get("reasons",[])},
-      "settings":{"starting_capital_idr":CFG["starting_capital_idr"],"leverage":CFG["leverage"],
-       "risk_per_trade_pct":CFG["risk_per_trade_pct"],"max_daily_loss_pct":CFG["max_daily_loss_pct"]},
-      "risk_controls":{"one_position_only":True,"daily_loss_pct":daily_loss,"drawdown_pct":drawdown,
-       "entry_locked":circuit,"paper_only":True,"entry_extension_limit_atr":CFG.get("max_entry_extension_atr",1.0)},
-      "risk_monitor":{**risk_monitor,"margin_call_level_pct":float(CFG.get("margin_call_level_pct",100)),
-       "stop_out_level_pct":float(CFG.get("stop_out_level_pct",50))}}
     # V36-style Takeshi daily risk snapshot (WIB day, net of estimated fees).
     today_wib=now.astimezone(WIB).date().isoformat()
     today_trades=[t for t in closed if str(t.get("entry_wib","")).startswith(today_wib)]
@@ -323,6 +309,20 @@ def main():
       "daily_loss_cap_usage_pct":daily_loss_cap_usage_pct,"active_stop_risk_idr":active_stop_risk_idr,
       "portfolio_risk_cap_idr":float(CFG["starting_capital_idr"])*0.02}
     next_scan=now.astimezone(WIB)+timedelta(minutes=5)
+    out={"version":3,"symbol":CFG["symbol"],"updated_wib":state["updated_wib"],"scan_status":"SUCCESS","next_scan_wib":next_scan.strftime("%Y-%m-%d %H:%M:%S"),"takeshi":takeshi,
+      "price":price,"price_time":dt.isoformat(),"equity_idr":state["equity_idr"]+unreal*float(CFG["usd_idr"]),
+      "cash_idr":state["cash_idr"],"total_pnl_idr":state["total_pnl_idr"]+unreal*float(CFG["usd_idr"]),
+      "position":{**state["position"],"unrealized_pnl_idr":unreal*float(CFG["usd_idr"])} if state.get("position") else None,
+      "trades":closed[-500:],"stats":stats,"analytics":analytics(closed),
+      "decision":{"status":decision["status"],"score":decision["score"],"summary":decision["summary"],
+       "market_agent":"Multi-timeframe trend & momentum","evaluator":"Closed-candle confluence scorer",
+       "risk_agent":action,"side":decision.get("side"),"reasons":decision.get("reasons",[])},
+      "settings":{"starting_capital_idr":CFG["starting_capital_idr"],"leverage":CFG["leverage"],
+       "risk_per_trade_pct":CFG["risk_per_trade_pct"],"max_daily_loss_pct":CFG["max_daily_loss_pct"]},
+      "risk_controls":{"one_position_only":True,"daily_loss_pct":daily_loss,"drawdown_pct":drawdown,
+       "entry_locked":circuit,"paper_only":True,"entry_extension_limit_atr":CFG.get("max_entry_extension_atr",1.0)},
+      "risk_monitor":{**risk_monitor,"margin_call_level_pct":float(CFG.get("margin_call_level_pct",100)),
+       "stop_out_level_pct":float(CFG.get("stop_out_level_pct",50))}}
     # Keep dashboard payload and engine ledger together in the same JSON.
     out["_engine"] = state
     STATE_PATH.write_text(json.dumps(out,indent=2,ensure_ascii=False,default=str),encoding="utf-8")
