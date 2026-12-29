@@ -1,0 +1,64 @@
+{
+  "version": 2,
+  "symbol": "PAXGUSDT",
+  "updated_wib": null,
+  "price": null,
+  "price_time": null,
+  "equity_idr": 1000000,
+  "cash_idr": 1000000,
+  "total_pnl_idr": 0,
+  "position": null,
+  "trades": [],
+  "stats": {
+    "closed": 0,
+    "wins": 0,
+    "losses": 0,
+    "break_even": 0,
+    "win_rate": 0,
+    "avg_win_idr": 0,
+    "avg_loss_idr": 0,
+    "expectancy_idr": 0,
+    "profit_factor": null,
+    "max_drawdown_pct": 0
+  },
+  "analytics": {
+    "by_hour": [],
+    "by_duration": [],
+    "by_session": [],
+    "by_side": []
+  },
+  "decision": {
+    "status": "WAIT",
+    "score": 0,
+    "summary": "Menunggu scan pertama dari GitHub Actions.",
+    "market_agent": "Multi-timeframe trend & momentum",
+    "evaluator": "Closed-candle confluence scorer",
+    "risk_agent": "Takeshi: menunggu data"
+  },
+  "settings": {
+    "starting_capital_idr": 1000000,
+    "leverage": 10,
+    "risk_per_trade_pct": 0.5,
+    "max_daily_loss_pct": 2
+  },
+  "risk_controls": {
+    "one_position_only": true,
+    "entry_locked": false,
+    "paper_only": true
+  },
+  "_engine": {
+    "version": 2,
+    "symbol": "PAXGUSDT",
+    "starting_capital_idr": 1000000,
+    "equity_idr": 1000000,
+    "cash_idr": 1000000,
+    "total_pnl_idr": 0,
+    "trades": [],
+    "position": null,
+    "processed_candle": null,
+    "day_key": null,
+    "day_start_equity_idr": 1000000,
+    "peak_equity_idr": 1000000,
+    "updated_wib": null
+  }
+}
