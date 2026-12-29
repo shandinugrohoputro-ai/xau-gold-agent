@@ -9,7 +9,7 @@ on:
     paths:
       - "scripts/**"
       - "config/**"
-      - "public/**"
+      - "public/index.html"
       - ".github/workflows/cloud-agent.yml"
 
 permissions:
