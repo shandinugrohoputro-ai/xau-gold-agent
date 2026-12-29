@@ -1,9 +1,9 @@
 {
   "version": 3,
   "symbol": "PAXGUSDT",
-  "updated_wib": "2026-12-29 15:00:42",
+  "updated_wib": "2026-12-29 15:04:34",
   "scan_status": "SUCCESS",
-  "next_scan_wib": "2026-12-29 15:05:42",
+  "next_scan_wib": "2026-12-29 15:09:34",
   "takeshi": {
     "pnl_today_net_idr": -9636476149.282858,
     "nominal_entry_today_idr": 4638961397204.789,
@@ -268,10 +268,10 @@
   "decision": {
     "status": "WAIT",
     "score": 70,
-    "summary": "Trend H1 bearish / Trend H4 bearish / RSI mendukung SELL / ADX menunjukkan tren / Harga di bawah EMA20 / Candle konfirmasi bearish / Entry ditolak: harga terlalu jauh dari EMA20",
+    "summary": "Trend H1 bearish / Trend H4 bearish / RSI mendukung SELL / ADX menunjukkan tren / Harga di bawah EMA20 / Candle konfirmasi bearish / Entry ditolak: harga terlalu jauh dari EMA20 / Entry ditolak: trend M15/H1/H4 tidak searah / Entry ditolak: volume belum konfirmasi (0.74x)",
     "market_agent": "Multi-timeframe trend & momentum",
     "evaluator": "Closed-candle confluence scorer",
-    "risk_agent": "Tidak ada posisi baru.",
+    "risk_agent": "TAKESHI: ENTRY DIKUNCI — batas rugi harian tercapai.",
     "side": "SHORT",
     "reasons": [
       "Trend H1 bearish",
@@ -280,22 +280,26 @@
       "ADX menunjukkan tren",
       "Harga di bawah EMA20",
       "Candle konfirmasi bearish",
-      "Entry ditolak: harga terlalu jauh dari EMA20"
+      "Entry ditolak: harga terlalu jauh dari EMA20",
+      "Entry ditolak: trend M15/H1/H4 tidak searah",
+      "Entry ditolak: volume belum konfirmasi (0.74x)"
     ]
   },
   "settings": {
     "starting_capital_idr": 1000000000000,
     "leverage": 10,
-    "risk_per_trade_pct": 0.5,
-    "max_daily_loss_pct": 2
+    "risk_per_trade_pct": 0.1,
+    "max_daily_loss_pct": 0.5
   },
   "risk_controls": {
     "one_position_only": true,
-    "daily_loss_pct": 0.9636476149282838,
+    "daily_loss_pct": 0.9636476149282859,
     "drawdown_pct": 0.9636476149282838,
-    "entry_locked": false,
+    "entry_locked": true,
     "paper_only": true,
-    "entry_extension_limit_atr": 1
+    "entry_extension_limit_atr": 0.75,
+    "daily_loss_cap_idr": 5000000000.0,
+    "daily_loss_used_idr": 9636476149.282858
   },
   "risk_monitor": {
     "used_margin_idr": 0.0,
@@ -489,6 +493,6 @@
     "day_key": "2026-12-29",
     "day_start_equity_idr": 1000000000000,
     "peak_equity_idr": 1000000000000,
-    "updated_wib": "2026-12-29 15:00:42"
+    "updated_wib": "2026-12-29 15:04:34"
   }
 }
