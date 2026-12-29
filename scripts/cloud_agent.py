@@ -100,8 +100,14 @@ def empty_state():
 def load_state():
     STATE_PATH.parent.mkdir(parents=True,exist_ok=True)
     if STATE_PATH.exists():
-        try: return json.loads(STATE_PATH.read_text(encoding="utf-8"))
-        except Exception: pass
+        try:
+            raw = json.loads(STATE_PATH.read_text(encoding="utf-8"))
+            state = raw.get("_engine", raw)
+            if state.get("position") and isinstance(state["position"].get("entry_time"), str):
+                state["position"]["entry_time"] = datetime.fromisoformat(state["position"]["entry_time"])
+            return state
+        except Exception:
+            pass
     return empty_state()
 
 def hour_session(dt):
@@ -158,9 +164,8 @@ def open_position(state, decision, when):
     if qty<=0:return "SKIP: ukuran posisi nol"
     notional=qty*entry; margin=notional/leverage
     entry_fee=notional*float(CFG["fee_rate_per_side"])
-    # Fees count against equity immediately; size is still capped by risk budget.
-    state["equity_idr"]-=entry_fee*float(CFG["usd_idr"])
-    state["cash_idr"]=state["equity_idr"]-margin*float(CFG["usd_idr"])
+    # Entry/exit fees are charged exactly once when the simulated trade closes.
+    state["cash_idr"]=state["equity_idr"]-margin*float(CFG["usd_idr"])-entry_fee*float(CFG["usd_idr"])
     state["position"]={"symbol":CFG["symbol"],"side":decision["side"],"entry":entry,
       "mark_price":entry,"stop_loss":stop,"take_profit":float(decision["take_profit"]),
       "qty":qty,"leverage":leverage,"notional_usdt":notional,"margin_usdt":margin,
@@ -240,10 +245,11 @@ def main():
     closed=state["trades"]
     stats=calc_stats(closed)
     # Recompute drawdown from realized equity curve.
-    peak=float(state["starting_capital_idr"]); maxdd=0
+    curve=float(state["starting_capital_idr"]); peak=curve; maxdd=0
     for t in closed:
-        peak=max(peak,peak+t["net_pnl_idr"])
-        maxdd=max(maxdd,(peak-(peak+t["net_pnl_idr"]))/peak*100 if peak else 0)
+        curve+=float(t["net_pnl_idr"])
+        peak=max(peak,curve)
+        maxdd=max(maxdd,(peak-curve)/peak*100 if peak else 0)
     stats["max_drawdown_pct"]=maxdd
     state["updated_wib"]=now.astimezone(WIB).strftime("%Y-%m-%d %H:%M:%S")
     state["equity_idr"]=state["equity_idr"]
@@ -261,10 +267,9 @@ def main():
        "risk_per_trade_pct":CFG["risk_per_trade_pct"],"max_daily_loss_pct":CFG["max_daily_loss_pct"]},
       "risk_controls":{"one_position_only":True,"daily_loss_pct":daily_loss,"drawdown_pct":drawdown,
        "entry_locked":circuit,"paper_only":True}}
+    # Keep dashboard payload and engine ledger together in the same JSON.
+    out["_engine"] = state
     STATE_PATH.write_text(json.dumps(out,indent=2,ensure_ascii=False,default=str),encoding="utf-8")
-    # State file is the durable source for the next scheduled run; include account ledger fields.
-    persisted={**state,"last_public":out}
-    STATE_PATH.write_text(json.dumps(persisted,indent=2,ensure_ascii=False,default=str),encoding="utf-8")
     print(json.dumps({"scan":"OK","symbol":CFG["symbol"],"candle":candle_id,"decision":decision["status"],"trades":len(closed),"position":bool(state.get("position"))},ensure_ascii=False))
 
 if __name__=="__main__":
