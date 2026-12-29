@@ -1,23 +1,23 @@
 {
   "version": 3,
   "symbol": "PAXGUSDT",
-  "updated_wib": "2026-12-29 14:35:26",
+  "updated_wib": "2026-12-29 14:39:13",
   "scan_status": "SUCCESS",
-  "next_scan_wib": "2026-12-29 14:40:26",
+  "next_scan_wib": "2026-12-29 14:44:13",
   "takeshi": {
     "pnl_today_net_idr": -25220.820195507164,
     "nominal_entry_today_idr": 10342701.077299418,
-    "daily_loss_cap_idr": 5000,
+    "daily_loss_cap_idr": 206854.02154598836,
     "daily_loss_used_idr": 25220.820195507164,
-    "daily_loss_cap_usage_pct": 504.4164039101433,
-    "active_stop_risk_idr": 0,
-    "portfolio_risk_cap_idr": 20000000000
+    "daily_loss_cap_usage_pct": 12.192569429886573,
+    "active_stop_risk_idr": 0.0,
+    "portfolio_risk_cap_idr": 20000000000.0
   },
   "price": 3597.64,
   "price_time": "2026-12-29T07:34:59.999000+00:00",
   "equity_idr": 999999974779.1798,
   "cash_idr": 999999974779.1798,
-  "total_pnl_idr": -25220.82019550714,
+  "total_pnl_idr": -25220.820190429688,
   "position": null,
   "trades": [
     {
@@ -152,25 +152,25 @@
     "wins": 0,
     "losses": 3,
     "break_even": 0,
-    "win_rate": 0,
+    "win_rate": 0.0,
     "avg_win_idr": 0,
     "avg_loss_idr": 8406.940065169054,
     "expectancy_idr": -8406.940065169054,
-    "profit_factor": 0,
-    "max_drawdown_pct": 2.522082019550714
+    "profit_factor": 0.0,
+    "max_drawdown_pct": 2.5220820190429688e-06
   },
   "analytics": {
     "by_hour": [
       {
         "label": "10:00–10:59 WIB",
         "closed": 2,
-        "win_rate": 0,
+        "win_rate": 0.0,
         "expectancy_idr": -8253.752184818299
       },
       {
         "label": "11:00–11:59 WIB",
         "closed": 1,
-        "win_rate": 0,
+        "win_rate": 0.0,
         "expectancy_idr": -8713.315825870568
       }
     ],
@@ -178,13 +178,13 @@
       {
         "label": "15–30m",
         "closed": 1,
-        "win_rate": 0,
+        "win_rate": 0.0,
         "expectancy_idr": -8364.600536898177
       },
       {
         "label": "30–60m",
         "closed": 2,
-        "win_rate": 0,
+        "win_rate": 0.0,
         "expectancy_idr": -8428.109829304492
       }
     ],
@@ -192,7 +192,7 @@
       {
         "label": "Asia",
         "closed": 3,
-        "win_rate": 0,
+        "win_rate": 0.0,
         "expectancy_idr": -8406.940065169054
       }
     ],
@@ -200,13 +200,13 @@
       {
         "label": "LONG",
         "closed": 1,
-        "win_rate": 0,
+        "win_rate": 0.0,
         "expectancy_idr": -8142.903832738419
       },
       {
         "label": "SHORT",
         "closed": 2,
-        "win_rate": 0,
+        "win_rate": 0.0,
         "expectancy_idr": -8538.958181384372
       }
     ]
@@ -217,7 +217,7 @@
     "summary": "Trend M15 bullish / Momentum M5 bullish / RSI mendukung BUY / ADX menunjukkan tren / Harga di atas EMA20",
     "market_agent": "Multi-timeframe trend & momentum",
     "evaluator": "Closed-candle confluence scorer",
-    "risk_agent": "Takeshi: ENTRY DIKUNCI — batas rugi harian/drawdown tercapai.",
+    "risk_agent": "Tidak ada posisi baru.",
     "side": "LONG",
     "reasons": [
       "Trend M15 bullish",
@@ -235,21 +235,21 @@
   },
   "risk_controls": {
     "one_position_only": true,
-    "daily_loss_pct": 0.0000025220820190429688,
-    "drawdown_pct": 0.0000025220820190429688,
+    "daily_loss_pct": 2.5220820190429688e-06,
+    "drawdown_pct": 2.5220820190429688e-06,
     "entry_locked": false,
     "paper_only": true,
     "entry_extension_limit_atr": 1
   },
   "risk_monitor": {
-    "used_margin_idr": 0,
-    "floating_pnl_idr": 0,
-    "equity_with_floating_idr": 974779.1798044929,
-    "free_margin_idr": 974779.1798044929,
+    "used_margin_idr": 0.0,
+    "floating_pnl_idr": 0.0,
+    "equity_with_floating_idr": 999999974779.1798,
+    "free_margin_idr": 999999974779.1798,
     "margin_level_pct": null,
     "status": "NO_POSITION",
-    "margin_call_level_pct": 100,
-    "stop_out_level_pct": 50
+    "margin_call_level_pct": 100.0,
+    "stop_out_level_pct": 50.0
   },
   "_engine": {
     "version": 2,
@@ -257,7 +257,7 @@
     "starting_capital_idr": 1000000000000,
     "equity_idr": 999999974779.1798,
     "cash_idr": 999999974779.1798,
-    "total_pnl_idr": -25220.82019550714,
+    "total_pnl_idr": -25220.820190429688,
     "trades": [
       {
         "symbol": "PAXGUSDT",
@@ -391,7 +391,6 @@
     "day_key": "2026-12-29",
     "day_start_equity_idr": 1000000000000,
     "peak_equity_idr": 1000000000000,
-    "updated_wib": "2026-12-29 14:35:26"
-  },
-  "starting_capital_idr": 1000000000000
+    "updated_wib": "2026-12-29 14:39:13"
+  }
 }
