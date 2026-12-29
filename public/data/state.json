@@ -1,9 +1,9 @@
 {
   "version": 3,
   "symbol": "PAXGUSDT",
-  "updated_wib": "2026-12-29 14:39:13",
+  "updated_wib": "2026-12-29 14:40:29",
   "scan_status": "SUCCESS",
-  "next_scan_wib": "2026-12-29 14:44:13",
+  "next_scan_wib": "2026-12-29 14:45:29",
   "takeshi": {
     "pnl_today_net_idr": -25220.820195507164,
     "nominal_entry_today_idr": 10342701.077299418,
@@ -13,8 +13,8 @@
     "active_stop_risk_idr": 0.0,
     "portfolio_risk_cap_idr": 20000000000.0
   },
-  "price": 3597.64,
-  "price_time": "2026-12-29T07:34:59.999000+00:00",
+  "price": 3595.87,
+  "price_time": "2026-12-29T07:39:59.999000+00:00",
   "equity_idr": 999999974779.1798,
   "cash_idr": 999999974779.1798,
   "total_pnl_idr": -25220.820190429688,
@@ -213,19 +213,13 @@
   },
   "decision": {
     "status": "WAIT",
-    "score": 65,
-    "summary": "Trend M15 bullish / Momentum M5 bullish / RSI mendukung BUY / ADX menunjukkan tren / Harga di atas EMA20",
+    "score": 55,
+    "summary": "Belum ada konfluensi arah yang cukup.",
     "market_agent": "Multi-timeframe trend & momentum",
     "evaluator": "Closed-candle confluence scorer",
     "risk_agent": "Tidak ada posisi baru.",
-    "side": "LONG",
-    "reasons": [
-      "Trend M15 bullish",
-      "Momentum M5 bullish",
-      "RSI mendukung BUY",
-      "ADX menunjukkan tren",
-      "Harga di atas EMA20"
-    ]
+    "side": "NONE",
+    "reasons": []
   },
   "settings": {
     "starting_capital_idr": 1000000000000,
@@ -387,10 +381,10 @@
       }
     ],
     "position": null,
-    "processed_candle": "2026-12-29T07:34:59.999000+00:00",
+    "processed_candle": "2026-12-29T07:39:59.999000+00:00",
     "day_key": "2026-12-29",
     "day_start_equity_idr": 1000000000000,
     "peak_equity_idr": 1000000000000,
-    "updated_wib": "2026-12-29 14:39:13"
+    "updated_wib": "2026-12-29 14:40:29"
   }
 }
