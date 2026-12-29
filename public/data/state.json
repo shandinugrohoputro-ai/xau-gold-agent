@@ -1,7 +1,7 @@
 {
   "version": 2,
   "symbol": "PAXGUSDT",
-  "updated_wib": "2026-12-29 12:00:36",
+  "updated_wib": "2026-12-29 12:04:53",
   "price": 3585.07,
   "price_time": "2026-12-29T04:59:59.999000+00:00",
   "equity_idr": 979699.1010138838,
@@ -185,7 +185,7 @@
     "summary": "Trend H1 bearish / Trend H4 bearish / RSI mendukung SELL / ADX menunjukkan tren / Harga di bawah EMA20 / Candle konfirmasi bearish",
     "market_agent": "Multi-timeframe trend & momentum",
     "evaluator": "Closed-candle confluence scorer",
-    "risk_agent": "Simulasi buka SHORT",
+    "risk_agent": "Tidak ada posisi baru.",
     "side": "SHORT",
     "reasons": [
       "Trend H1 bearish",
@@ -333,6 +333,6 @@
     "day_key": "2026-12-29",
     "day_start_equity_idr": 1000000,
     "peak_equity_idr": 1000000,
-    "updated_wib": "2026-12-29 12:00:36"
+    "updated_wib": "2026-12-29 12:04:53"
   }
 }
