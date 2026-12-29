@@ -1,7 +1,7 @@
 {
   "version": 2,
   "symbol": "PAXGUSDT",
-  "updated_wib": "2026-12-29 12:13:57",
+  "updated_wib": "2026-12-29 12:14:47",
   "price": 3585.9,
   "price_time": "2026-12-29T05:09:59.999000+00:00",
   "equity_idr": 978820.4314787161,
@@ -344,6 +344,6 @@
     "day_key": "2026-12-29",
     "day_start_equity_idr": 1000000,
     "peak_equity_idr": 1000000,
-    "updated_wib": "2026-12-29 12:13:57"
+    "updated_wib": "2026-12-29 12:14:47"
   }
 }
