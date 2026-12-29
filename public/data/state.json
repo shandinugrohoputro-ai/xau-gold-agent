@@ -1,12 +1,12 @@
 {
   "version": 2,
   "symbol": "PAXGUSDT",
-  "updated_wib": null,
-  "price": null,
-  "price_time": null,
-  "equity_idr": 1000000,
+  "updated_wib": "2026-12-29 10:23:13",
+  "price": 3589.86,
+  "price_time": "2026-12-29T03:19:59.999000+00:00",
+  "equity_idr": 1000000.0,
   "cash_idr": 1000000,
-  "total_pnl_idr": 0,
+  "total_pnl_idr": 0.0,
   "position": null,
   "trades": [],
   "stats": {
@@ -29,11 +29,19 @@
   },
   "decision": {
     "status": "WAIT",
-    "score": 0,
-    "summary": "Menunggu scan pertama dari GitHub Actions.",
+    "score": 65,
+    "summary": "Trend M15 bullish / Momentum M5 bullish / RSI mendukung BUY / ADX menunjukkan tren / Harga di atas EMA20",
     "market_agent": "Multi-timeframe trend & momentum",
     "evaluator": "Closed-candle confluence scorer",
-    "risk_agent": "Takeshi: menunggu data"
+    "risk_agent": "Tidak ada posisi baru.",
+    "side": "LONG",
+    "reasons": [
+      "Trend M15 bullish",
+      "Momentum M5 bullish",
+      "RSI mendukung BUY",
+      "ADX menunjukkan tren",
+      "Harga di atas EMA20"
+    ]
   },
   "settings": {
     "starting_capital_idr": 1000000,
@@ -43,6 +51,8 @@
   },
   "risk_controls": {
     "one_position_only": true,
+    "daily_loss_pct": 0,
+    "drawdown_pct": 0,
     "entry_locked": false,
     "paper_only": true
   },
@@ -55,10 +65,10 @@
     "total_pnl_idr": 0,
     "trades": [],
     "position": null,
-    "processed_candle": null,
-    "day_key": null,
+    "processed_candle": "2026-12-29T03:19:59.999000+00:00",
+    "day_key": "2026-12-29",
     "day_start_equity_idr": 1000000,
     "peak_equity_idr": 1000000,
-    "updated_wib": null
+    "updated_wib": "2026-12-29 10:23:13"
   }
 }
