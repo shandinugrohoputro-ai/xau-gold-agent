@@ -1,13 +1,40 @@
 {
   "version": 2,
   "symbol": "PAXGUSDT",
-  "updated_wib": "2026-12-29 10:32:53",
-  "price": 3589.03,
-  "price_time": "2026-12-29T03:29:59.999000+00:00",
-  "equity_idr": 1000000.0,
-  "cash_idr": 1000000,
-  "total_pnl_idr": 0.0,
-  "position": null,
+  "updated_wib": "2026-12-29 10:39:19",
+  "price": 3585.26,
+  "price_time": "2026-12-29T03:34:59.999000+00:00",
+  "equity_idr": 996637.8994631019,
+  "cash_idr": 663789.9463101823,
+  "total_pnl_idr": -3362.1005368981764,
+  "position": {
+    "symbol": "PAXGUSDT",
+    "side": "SHORT",
+    "entry": 3585.26,
+    "mark_price": 3585.26,
+    "stop_loss": 3590.591875059435,
+    "take_profit": 3576.3735415676083,
+    "qty": 0.05860977545732695,
+    "leverage": 10.0,
+    "notional_usdt": 210.13128355613603,
+    "margin_usdt": 21.013128355613603,
+    "margin_idr": 336210.05368981767,
+    "risk_budget_usdt": 0.3125,
+    "entry_fee": 0.10506564177806801,
+    "entry_time": "2026-12-29 03:34:59.999000+00:00",
+    "entry_time_iso": "2026-12-29T03:34:59.999000+00:00",
+    "score": 70,
+    "reasons": [
+      "Trend H1 bearish",
+      "Trend H4 bearish",
+      "RSI mendukung SELL",
+      "ADX menunjukkan tren",
+      "Harga di bawah EMA20",
+      "Candle konfirmasi bearish"
+    ],
+    "entry_hour_wib": 10,
+    "unrealized_pnl_idr": -3362.1005368981764
+  },
   "trades": [],
   "stats": {
     "closed": 0,
@@ -28,19 +55,20 @@
     "by_side": []
   },
   "decision": {
-    "status": "WAIT",
-    "score": 65,
-    "summary": "Trend M15 bullish / Momentum M5 bullish / RSI mendukung BUY / ADX menunjukkan tren / Harga di atas EMA20",
+    "status": "SETUP_SHORT",
+    "score": 70,
+    "summary": "Trend H1 bearish / Trend H4 bearish / RSI mendukung SELL / ADX menunjukkan tren / Harga di bawah EMA20 / Candle konfirmasi bearish",
     "market_agent": "Multi-timeframe trend & momentum",
     "evaluator": "Closed-candle confluence scorer",
-    "risk_agent": "Tidak ada posisi baru.",
-    "side": "LONG",
+    "risk_agent": "Simulasi buka SHORT",
+    "side": "SHORT",
     "reasons": [
-      "Trend M15 bullish",
-      "Momentum M5 bullish",
-      "RSI mendukung BUY",
+      "Trend H1 bearish",
+      "Trend H4 bearish",
+      "RSI mendukung SELL",
       "ADX menunjukkan tren",
-      "Harga di atas EMA20"
+      "Harga di bawah EMA20",
+      "Candle konfirmasi bearish"
     ]
   },
   "settings": {
@@ -61,14 +89,40 @@
     "symbol": "PAXGUSDT",
     "starting_capital_idr": 1000000,
     "equity_idr": 1000000,
-    "cash_idr": 1000000,
+    "cash_idr": 663789.9463101823,
     "total_pnl_idr": 0,
     "trades": [],
-    "position": null,
-    "processed_candle": "2026-12-29T03:29:59.999000+00:00",
+    "position": {
+      "symbol": "PAXGUSDT",
+      "side": "SHORT",
+      "entry": 3585.26,
+      "mark_price": 3585.26,
+      "stop_loss": 3590.591875059435,
+      "take_profit": 3576.3735415676083,
+      "qty": 0.05860977545732695,
+      "leverage": 10.0,
+      "notional_usdt": 210.13128355613603,
+      "margin_usdt": 21.013128355613603,
+      "margin_idr": 336210.05368981767,
+      "risk_budget_usdt": 0.3125,
+      "entry_fee": 0.10506564177806801,
+      "entry_time": "2026-12-29 03:34:59.999000+00:00",
+      "entry_time_iso": "2026-12-29T03:34:59.999000+00:00",
+      "score": 70,
+      "reasons": [
+        "Trend H1 bearish",
+        "Trend H4 bearish",
+        "RSI mendukung SELL",
+        "ADX menunjukkan tren",
+        "Harga di bawah EMA20",
+        "Candle konfirmasi bearish"
+      ],
+      "entry_hour_wib": 10
+    },
+    "processed_candle": "2026-12-29T03:34:59.999000+00:00",
     "day_key": "2026-12-29",
     "day_start_equity_idr": 1000000,
     "peak_equity_idr": 1000000,
-    "updated_wib": "2026-12-29 10:32:53"
+    "updated_wib": "2026-12-29 10:39:19"
   }
 }
