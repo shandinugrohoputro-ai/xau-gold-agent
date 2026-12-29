@@ -21,5 +21,9 @@
     "1h",
     "4h"
   ],
-  "paper_only": true
+  "paper_only": true,
+  "margin_call_level_pct": 100,
+  "stop_out_level_pct": 50,
+  "max_entry_extension_atr": 1,
+  "version": 3
 }
