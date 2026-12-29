@@ -83,14 +83,27 @@ def market_decision(frames):
     stop_dist=atrv*float(CFG["atr_stop_multiple"]); target_dist=atrv*float(CFG["atr_target_multiple"])
     rr=target_dist/stop_dist if stop_dist else 0
     extension_atr=abs(entry-float(m5.ema20))/atrv if atrv else 999
-    extension_ok=extension_atr<=float(CFG.get("max_entry_extension_atr",1.0))
-    ready=side!="NONE" and score>=int(CFG["minimum_score"]) and rr>=float(CFG["minimum_risk_reward"]) and extension_ok
-    if side!="NONE" and not extension_ok:
-        reasons.append("Entry ditolak: harga terlalu jauh dari EMA20")
+    extension_ok=extension_atr<=float(CFG.get("max_entry_extension_atr",0.75))
+    # V3 entry quality gates: aligned higher timeframes, expanding participation,
+    # and a close beyond the recent 5-candle structure (not a candle-color guess).
+    aligned=(float(m15.ema20)>float(m15.ema50) and float(h1.ema20)>float(h1.ema50) and float(h4.ema20)>float(h4.ema50)) if side=="LONG" else (float(m15.ema20)<float(m15.ema50) and float(h1.ema20)<float(h1.ema50) and float(h4.ema20)<float(h4.ema50)) if side=="SHORT" else False
+    prior=frames["5m"].iloc[-6:-1]
+    vol_base=float(frames["5m"].volume.iloc[-21:-1].mean())
+    volume_ratio=float(m5.volume)/vol_base if vol_base>0 else 0.0
+    volume_ok=volume_ratio>=float(CFG.get("minimum_volume_ratio",1.1))
+    structure_ok=(entry>float(prior.high.max())) if side=="LONG" else (entry<float(prior.low.min())) if side=="SHORT" else False
+    ready=(side!="NONE" and score>=int(CFG["minimum_score"]) and rr>=float(CFG["minimum_risk_reward"])
+      and extension_ok and aligned and volume_ok and structure_ok)
+    if side!="NONE":
+        if not extension_ok: reasons.append("Entry ditolak: harga terlalu jauh dari EMA20")
+        if not aligned: reasons.append("Entry ditolak: trend M15/H1/H4 tidak searah")
+        if not volume_ok: reasons.append(f"Entry ditolak: volume belum konfirmasi ({volume_ratio:.2f}x)")
+        if not structure_ok: reasons.append("Entry ditolak: belum ada breakout struktur 5 candle")
     return {"status":"SETUP_"+side if ready else "WAIT","side":side,"score":int(score),
       "entry":entry,"stop_loss":entry-stop_dist if side=="LONG" else entry+stop_dist,
       "take_profit":entry+target_dist if side=="LONG" else entry-target_dist,
       "atr":atrv,"rsi":float(m5.rsi),"adx":float(m5.adx),"risk_reward":rr,"extension_atr":extension_atr,"extension_ok":extension_ok,
+      "trend_alignment_ok":aligned,"volume_ratio":volume_ratio,"volume_ok":volume_ok,"structure_ok":structure_ok,
       "candle_time":m5.close_time.isoformat(),"reasons":reasons,
       "summary":(" / ".join(reasons) if reasons else "Belum ada konfluensi arah yang cukup.")}
 
