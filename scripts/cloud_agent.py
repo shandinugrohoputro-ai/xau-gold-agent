@@ -82,17 +82,21 @@ def market_decision(frames):
     entry=float(m5.close); atrv=float(m5.atr)
     stop_dist=atrv*float(CFG["atr_stop_multiple"]); target_dist=atrv*float(CFG["atr_target_multiple"])
     rr=target_dist/stop_dist if stop_dist else 0
-    ready=side!="NONE" and score>=int(CFG["minimum_score"]) and rr>=float(CFG["minimum_risk_reward"])
+    extension_atr=abs(entry-float(m5.ema20))/atrv if atrv else 999
+    extension_ok=extension_atr<=float(CFG.get("max_entry_extension_atr",1.0))
+    ready=side!="NONE" and score>=int(CFG["minimum_score"]) and rr>=float(CFG["minimum_risk_reward"]) and extension_ok
+    if side!="NONE" and not extension_ok:
+        reasons.append("Entry ditolak: harga terlalu jauh dari EMA20")
     return {"status":"SETUP_"+side if ready else "WAIT","side":side,"score":int(score),
       "entry":entry,"stop_loss":entry-stop_dist if side=="LONG" else entry+stop_dist,
       "take_profit":entry+target_dist if side=="LONG" else entry-target_dist,
-      "atr":atrv,"rsi":float(m5.rsi),"adx":float(m5.adx),"risk_reward":rr,
+      "atr":atrv,"rsi":float(m5.rsi),"adx":float(m5.adx),"risk_reward":rr,"extension_atr":extension_atr,"extension_ok":extension_ok,
       "candle_time":m5.close_time.isoformat(),"reasons":reasons,
       "summary":(" / ".join(reasons) if reasons else "Belum ada konfluensi arah yang cukup.")}
 
 def empty_state():
     capital=float(CFG["starting_capital_idr"])
-    return {"version":2,"symbol":CFG["symbol"],"starting_capital_idr":capital,
+    return {"version":3,"symbol":CFG["symbol"],"starting_capital_idr":capital,
       "equity_idr":capital,"cash_idr":capital,"total_pnl_idr":0.0,"trades":[],"position":None,
       "processed_candle":None,"day_key":None,"day_start_equity_idr":capital,
       "peak_equity_idr":capital,"updated_wib":None}
@@ -116,6 +120,27 @@ def hour_session(dt):
     if 14<=h<20: return "London"
     if 20<=h or h<4: return "New York"
     return "Transisi"
+
+def floating_net_usdt(position, price):
+    direction=1 if position["side"]=="LONG" else -1
+    gross=(float(price)-float(position["entry"]))*float(position["qty"])*direction
+    exit_fee=float(price)*float(position["qty"])*float(CFG["fee_rate_per_side"])
+    return gross-float(position["entry_fee"])-exit_fee
+
+def margin_snapshot(state, price):
+    p=state.get("position")
+    if not p:
+        return {"used_margin_idr":0.0,"floating_pnl_idr":0.0,"equity_with_floating_idr":float(state["equity_idr"]),
+                "free_margin_idr":float(state["equity_idr"]),"margin_level_pct":None,"status":"NO_POSITION"}
+    fx=float(CFG["usd_idr"]); margin=float(p["margin_usdt"])*fx
+    floating=floating_net_usdt(p,price)*fx
+    equity=float(state["equity_idr"])+floating
+    level=equity/margin*100 if margin>0 else 0.0
+    call=float(CFG.get("margin_call_level_pct",100))
+    stop=float(CFG.get("stop_out_level_pct",50))
+    status="STOP_OUT" if level<=stop else "MARGIN_CALL" if level<=call else "SAFE"
+    return {"used_margin_idr":margin,"floating_pnl_idr":floating,"equity_with_floating_idr":equity,
+            "free_margin_idr":equity-margin,"margin_level_pct":level,"status":status}
 
 def close_position(state, price, when, reason):
     p=state["position"]
@@ -228,6 +253,10 @@ def main():
         elif hit_tp: close_position(state,p["take_profit"],dt,"TAKE_PROFIT")
         elif decision["side"] not in ("NONE",side) and decision["score"]>=80:
             close_position(state,price,dt,"AI_REVERSAL")
+        if state.get("position"):
+            margin_now=margin_snapshot(state,price)
+            if margin_now["status"]=="STOP_OUT":
+                close_position(state,price,dt,"TAKESHI_STOP_OUT")
     state["processed_candle"]=candle_id
     daily_loss=max(0,(state["day_start_equity_idr"]-state["equity_idr"])/max(1,state["day_start_equity_idr"])*100)
     drawdown=max(0,(state["peak_equity_idr"]-state["equity_idr"])/max(1,state["peak_equity_idr"])*100)
@@ -240,8 +269,9 @@ def main():
     unreal=0
     if state.get("position"):
         p=state["position"]; p["mark_price"]=price
-        direction=1 if p["side"]=="LONG" else -1
-        unreal=(price-p["entry"])*p["qty"]*direction-p["entry_fee"]-price*p["qty"]*float(CFG["fee_rate_per_side"])
+        unreal=floating_net_usdt(p,price)
+    risk_monitor=margin_snapshot(state,price)
+    margin_status=risk_monitor["status"]
     closed=state["trades"]
     stats=calc_stats(closed)
     # Recompute drawdown from realized equity curve.
@@ -266,7 +296,9 @@ def main():
       "settings":{"starting_capital_idr":CFG["starting_capital_idr"],"leverage":CFG["leverage"],
        "risk_per_trade_pct":CFG["risk_per_trade_pct"],"max_daily_loss_pct":CFG["max_daily_loss_pct"]},
       "risk_controls":{"one_position_only":True,"daily_loss_pct":daily_loss,"drawdown_pct":drawdown,
-       "entry_locked":circuit,"paper_only":True}}
+       "entry_locked":circuit,"paper_only":True,"entry_extension_limit_atr":CFG.get("max_entry_extension_atr",1.0)},
+      "risk_monitor":{**risk_monitor,"margin_call_level_pct":float(CFG.get("margin_call_level_pct",100)),
+       "stop_out_level_pct":float(CFG.get("stop_out_level_pct",50))}}
     # Keep dashboard payload and engine ledger together in the same JSON.
     out["_engine"] = state
     STATE_PATH.write_text(json.dumps(out,indent=2,ensure_ascii=False,default=str),encoding="utf-8")
