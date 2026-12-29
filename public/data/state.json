@@ -1,9 +1,9 @@
 {
   "version": 3,
   "symbol": "PAXGUSDT",
-  "updated_wib": "2026-12-29 14:25:24",
+  "updated_wib": "2026-12-29 14:30:35",
   "scan_status": "SUCCESS",
-  "next_scan_wib": "2026-12-29 14:30:24",
+  "next_scan_wib": "2026-12-29 14:35:35",
   "takeshi": {
     "pnl_today_net_idr": -25220.820195507164,
     "nominal_entry_today_idr": 10342701.077299418,
@@ -13,8 +13,8 @@
     "active_stop_risk_idr": 0.0,
     "portfolio_risk_cap_idr": 20000.0
   },
-  "price": 3599.76,
-  "price_time": "2026-12-29T07:24:59.999000+00:00",
+  "price": 3599.66,
+  "price_time": "2026-12-29T07:29:59.999000+00:00",
   "equity_idr": 974779.1798044929,
   "cash_idr": 974779.1798044929,
   "total_pnl_idr": -25220.82019550714,
@@ -213,8 +213,8 @@
   },
   "decision": {
     "status": "WAIT",
-    "score": 70,
-    "summary": "Trend M15 bullish / Momentum M5 bullish / RSI mendukung BUY / ADX menunjukkan tren / Harga di atas EMA20 / Candle konfirmasi bullish / Entry ditolak: harga terlalu jauh dari EMA20",
+    "score": 65,
+    "summary": "Trend M15 bullish / Momentum M5 bullish / RSI mendukung BUY / ADX menunjukkan tren / Harga di atas EMA20 / Entry ditolak: harga terlalu jauh dari EMA20",
     "market_agent": "Multi-timeframe trend & momentum",
     "evaluator": "Closed-candle confluence scorer",
     "risk_agent": "Takeshi: ENTRY DIKUNCI — batas rugi harian/drawdown tercapai.",
@@ -225,7 +225,6 @@
       "RSI mendukung BUY",
       "ADX menunjukkan tren",
       "Harga di atas EMA20",
-      "Candle konfirmasi bullish",
       "Entry ditolak: harga terlalu jauh dari EMA20"
     ]
   },
@@ -389,10 +388,10 @@
       }
     ],
     "position": null,
-    "processed_candle": "2026-12-29T07:24:59.999000+00:00",
+    "processed_candle": "2026-12-29T07:29:59.999000+00:00",
     "day_key": "2026-12-29",
     "day_start_equity_idr": 1000000,
     "peak_equity_idr": 1000000,
-    "updated_wib": "2026-12-29 14:25:24"
+    "updated_wib": "2026-12-29 14:30:35"
   }
 }
