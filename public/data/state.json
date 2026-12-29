@@ -1,17 +1,17 @@
 {
   "version": 2,
   "symbol": "PAXGUSDT",
-  "updated_wib": "2026-12-29 12:15:30",
-  "price": 3586.11,
-  "price_time": "2026-12-29T05:14:59.999000+00:00",
-  "equity_idr": 978598.1174999387,
+  "updated_wib": "2026-12-29 12:20:31",
+  "price": 3583.66,
+  "price_time": "2026-12-29T05:19:59.999000+00:00",
+  "equity_idr": 981191.7805856752,
   "cash_idr": 604153.033982396,
-  "total_pnl_idr": -21401.882500061343,
+  "total_pnl_idr": -18808.219414324823,
   "position": {
     "symbol": "PAXGUSDT",
     "side": "SHORT",
     "entry": 3585.07,
-    "mark_price": 3586.11,
+    "mark_price": 3583.66,
     "stop_loss": 3589.717406607781,
     "take_profit": 3577.324322320366,
     "qty": 0.06613180873176247,
@@ -33,7 +33,7 @@
       "Candle konfirmasi bearish"
     ],
     "entry_hour_wib": 11,
-    "unrealized_pnl_idr": -4894.378130424812
+    "unrealized_pnl_idr": -2300.715044688292
   },
   "trades": [
     {
@@ -182,7 +182,7 @@
   "decision": {
     "status": "WAIT",
     "score": 60,
-    "summary": "Trend H1 bearish / Trend H4 bearish / RSI mendukung SELL / Harga di bawah EMA20 / Candle konfirmasi bearish",
+    "summary": "Trend H1 bearish / Trend H4 bearish / RSI mendukung SELL / Harga di bawah EMA20 / Candle konfirmasi bearish / Entry ditolak: harga terlalu jauh dari EMA20",
     "market_agent": "Multi-timeframe trend & momentum",
     "evaluator": "Closed-candle confluence scorer",
     "risk_agent": "Tidak ada posisi baru.",
@@ -192,7 +192,8 @@
       "Trend H4 bearish",
       "RSI mendukung SELL",
       "Harga di bawah EMA20",
-      "Candle konfirmasi bearish"
+      "Candle konfirmasi bearish",
+      "Entry ditolak: harga terlalu jauh dari EMA20"
     ]
   },
   "settings": {
@@ -211,10 +212,10 @@
   },
   "risk_monitor": {
     "used_margin_idr": 379339.46164796746,
-    "floating_pnl_idr": -4894.378130424812,
-    "equity_with_floating_idr": 978598.1174999387,
-    "free_margin_idr": 599258.6558519712,
-    "margin_level_pct": 257.9742464041592,
+    "floating_pnl_idr": -2300.715044688292,
+    "equity_with_floating_idr": 981191.7805856752,
+    "free_margin_idr": 601852.3189377077,
+    "margin_level_pct": 258.6579778236295,
     "status": "SAFE",
     "margin_call_level_pct": 100.0,
     "stop_out_level_pct": 50.0
@@ -316,7 +317,7 @@
       "symbol": "PAXGUSDT",
       "side": "SHORT",
       "entry": 3585.07,
-      "mark_price": 3586.11,
+      "mark_price": 3583.66,
       "stop_loss": 3589.717406607781,
       "take_profit": 3577.324322320366,
       "qty": 0.06613180873176247,
@@ -339,10 +340,10 @@
       ],
       "entry_hour_wib": 11
     },
-    "processed_candle": "2026-12-29T05:14:59.999000+00:00",
+    "processed_candle": "2026-12-29T05:19:59.999000+00:00",
     "day_key": "2026-12-29",
     "day_start_equity_idr": 1000000,
     "peak_equity_idr": 1000000,
-    "updated_wib": "2026-12-29 12:15:30"
+    "updated_wib": "2026-12-29 12:20:31"
   }
 }
