@@ -1,20 +1,25 @@
 {
   "project_name": "XAU Gold Agent Cloud",
   "symbol": "PAXGUSDT",
-  "market": "BINANCE_USDM_PERPETUAL",
+  "market": "BINANCE_SPOT_PAXGUSDT_PRICE_PROXY",
   "starting_capital_idr": 1000000,
   "usd_idr": 16000,
   "leverage": 10,
   "max_leverage": 75,
   "risk_per_trade_pct": 0.5,
-  "max_daily_loss_pct": 2.0,
-  "max_drawdown_pct": 10.0,
+  "max_daily_loss_pct": 2,
+  "max_drawdown_pct": 10,
   "max_open_positions": 1,
   "fee_rate_per_side": 0.0005,
   "minimum_score": 70,
   "minimum_risk_reward": 1.5,
   "atr_stop_multiple": 1.5,
   "atr_target_multiple": 2.5,
-  "timeframes": ["5m", "15m", "1h", "4h"],
+  "timeframes": [
+    "5m",
+    "15m",
+    "1h",
+    "4h"
+  ],
   "paper_only": true
 }
