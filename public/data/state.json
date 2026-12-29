@@ -60,7 +60,8 @@
       "session": "Asia",
       "result": "LOSS",
       "r_multiple": -1.6729201073796354,
-      "exit_reason": "STOP_LOSS"
+      "exit_reason": "STOP_LOSS",
+      "archived_before_pnl_reset": true
     },
     {
       "symbol": "PAXGUSDT",
@@ -102,7 +103,8 @@
       "session": "Asia",
       "result": "LOSS",
       "r_multiple": -1.642318101420584,
-      "exit_reason": "STOP_LOSS"
+      "exit_reason": "STOP_LOSS",
+      "archived_before_pnl_reset": true
     },
     {
       "symbol": "PAXGUSDT",
@@ -144,7 +146,8 @@
       "session": "Asia",
       "result": "LOSS",
       "r_multiple": -1.7719130272134556,
-      "exit_reason": "STOP_LOSS"
+      "exit_reason": "STOP_LOSS",
+      "archived_before_pnl_reset": true
     },
     {
       "symbol": "PAXGUSDT",
@@ -186,7 +189,8 @@
       "session": "London",
       "result": "LOSS",
       "r_multiple": -1.9272902343003726,
-      "exit_reason": "STOP_LOSS"
+      "exit_reason": "STOP_LOSS",
+      "archived_before_pnl_reset": true
     }
   ],
   "stats": {
