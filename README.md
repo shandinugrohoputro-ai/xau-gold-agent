@@ -1,12 +1,12 @@
 # XAU Gold Agent — Cloud Paper Trading
 
-GitHub-hosted, single-instrument gold-market proxy paper trader. It uses Binance USDⓈ-M PAXGUSDT perpetual public market data and never sends exchange orders.
+GitHub-hosted, single-instrument gold-market proxy paper trader. It uses Binance Spot PAXGUSDT public klines from data-api.binance.vision and never sends exchange orders.
 
-> **Important instrument note:** PAXG is a gold-backed token. PAXGUSDT is not the same instrument or quote feed as Exness XAUUSD CFD. Results are proxy backtest/paper results, not broker execution results.
+> **Important instrument note:** PAXG is a gold-backed token. PAXGUSDT is not the same instrument or quote feed as Exness XAUUSD CFD. Results are proxy paper results, not Binance Futures fills or Exness XAUUSD CFD execution results. Spot/perpetual basis and funding are not modeled yet.
 
 ## Architecture
 - GitHub Actions scans the closed 5-minute candle on a scheduled workflow.
-- Public Binance Futures klines: M5, M15, H1, H4.
+- Public Binance Spot PAXGUSDT klines: M5, M15, H1, H4. The leverage, margin and LONG/SHORT mechanics are simulated in our paper engine; the price feed itself is spot.
 - AI-style specialist agents: Market Hunter, Trade Evaluator, Takeshi Kotegawa risk manager, and trade-learning analytics. These are deterministic rule-based agents; no paid LLM/API key is required.
 - Exactly one open simulated position at a time; BUY/SELL (long/short).
 - Persistent trade ledger and account state in `public/data/state.json`.
