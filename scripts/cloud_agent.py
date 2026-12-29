@@ -285,7 +285,7 @@ def main():
     state["equity_idr"]=state["equity_idr"]
     state["cash_idr"]=state["equity_idr"]-(state["position"]["margin_idr"] if state.get("position") else 0)
     state["total_pnl_idr"]=state["equity_idr"]-state["starting_capital_idr"]
-    out={"version":2,"symbol":CFG["symbol"],"updated_wib":state["updated_wib"],
+    out={"version":3,"symbol":CFG["symbol"],"updated_wib":state["updated_wib"],"scan_status":"SUCCESS","next_scan_wib":next_scan.strftime("%Y-%m-%d %H:%M:%S"),"takeshi":takeshi,
       "price":price,"price_time":dt.isoformat(),"equity_idr":state["equity_idr"]+unreal*float(CFG["usd_idr"]),
       "cash_idr":state["cash_idr"],"total_pnl_idr":state["total_pnl_idr"]+unreal*float(CFG["usd_idr"]),
       "position":{**state["position"],"unrealized_pnl_idr":unreal*float(CFG["usd_idr"])} if state.get("position") else None,
@@ -299,6 +299,30 @@ def main():
        "entry_locked":circuit,"paper_only":True,"entry_extension_limit_atr":CFG.get("max_entry_extension_atr",1.0)},
       "risk_monitor":{**risk_monitor,"margin_call_level_pct":float(CFG.get("margin_call_level_pct",100)),
        "stop_out_level_pct":float(CFG.get("stop_out_level_pct",50))}}
+    # V36-style Takeshi daily risk snapshot (WIB day, net of estimated fees).
+    today_wib=now.astimezone(WIB).date().isoformat()
+    today_trades=[t for t in closed if str(t.get("entry_wib","")).startswith(today_wib)]
+    nominal_today_usdt=sum(float(t.get("notional_usdt",0)) for t in today_trades)
+    if state.get("position") and state["position"].get("entry_time"):
+        if state["position"]["entry_time"].astimezone(WIB).date().isoformat()==today_wib:
+            nominal_today_usdt+=float(state["position"].get("notional_usdt",0))
+    realized_today_idr=sum(float(t.get("net_pnl_idr",0)) for t in closed if str(t.get("exit_wib","")).startswith(today_wib))
+    pnl_today_net_idr=realized_today_idr+unreal*float(CFG["usd_idr"])
+    nominal_today_idr=nominal_today_usdt*float(CFG["usd_idr"])
+    daily_loss_cap_idr=min(nominal_today_idr*0.02,float(CFG["starting_capital_idr"])*0.005) if nominal_today_idr>0 else 0.0
+    daily_loss_used_idr=max(0.0,-pnl_today_net_idr)
+    daily_loss_cap_usage_pct=daily_loss_used_idr/daily_loss_cap_idr*100 if daily_loss_cap_idr>0 else 0.0
+    active_stop_risk_idr=0.0
+    if state.get("position"):
+        ap=state["position"]
+        stop_gap=abs(float(ap["entry"])-float(ap["stop_loss"]))*float(ap["qty"])
+        est_exit_fee=float(ap["stop_loss"])*float(ap["qty"])*float(CFG["fee_rate_per_side"])
+        active_stop_risk_idr=(stop_gap+float(ap.get("entry_fee",0))+est_exit_fee)*float(CFG["usd_idr"])
+    takeshi={"pnl_today_net_idr":pnl_today_net_idr,"nominal_entry_today_idr":nominal_today_idr,
+      "daily_loss_cap_idr":daily_loss_cap_idr,"daily_loss_used_idr":daily_loss_used_idr,
+      "daily_loss_cap_usage_pct":daily_loss_cap_usage_pct,"active_stop_risk_idr":active_stop_risk_idr,
+      "portfolio_risk_cap_idr":float(CFG["starting_capital_idr"])*0.02}
+    next_scan=now.astimezone(WIB)+timedelta(minutes=5)
     # Keep dashboard payload and engine ledger together in the same JSON.
     out["_engine"] = state
     STATE_PATH.write_text(json.dumps(out,indent=2,ensure_ascii=False,default=str),encoding="utf-8")
