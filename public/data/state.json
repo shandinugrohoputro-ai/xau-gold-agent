@@ -1,23 +1,23 @@
 {
   "version": 3,
   "symbol": "PAXGUSDT",
-  "updated_wib": "2026-12-29 15:27:00",
+  "updated_wib": "2026-12-29 15:28:35",
   "scan_status": "SUCCESS",
-  "next_scan_wib": "2026-12-29 15:30:44",
+  "next_scan_wib": "2026-12-29 15:33:35",
   "takeshi": {
-    "pnl_today_net_idr": 0,
-    "nominal_entry_today_idr": 0,
-    "daily_loss_cap_idr": 5000000000,
-    "daily_loss_used_idr": 0,
-    "daily_loss_cap_usage_pct": 0,
-    "active_stop_risk_idr": 0,
-    "portfolio_risk_cap_idr": 20000000000
+    "pnl_today_net_idr": 0.0,
+    "nominal_entry_today_idr": 0.0,
+    "daily_loss_cap_idr": 5000000000.0,
+    "daily_loss_used_idr": 0.0,
+    "daily_loss_cap_usage_pct": 0.0,
+    "active_stop_risk_idr": 0.0,
+    "portfolio_risk_cap_idr": 20000000000.0
   },
   "price": 3600.3,
   "price_time": "2026-12-29T08:24:59.999000+00:00",
-  "equity_idr": 1000000000000,
+  "equity_idr": 1000000000000.0,
   "cash_idr": 1000000000000,
-  "total_pnl_idr": 0,
+  "total_pnl_idr": 0.0,
   "position": null,
   "trades": [
     {
@@ -202,7 +202,7 @@
     "avg_win_idr": 0,
     "avg_loss_idr": 0,
     "expectancy_idr": 0,
-    "profit_factor": 0,
+    "profit_factor": null,
     "max_drawdown_pct": 0
   },
   "analytics": {
@@ -217,7 +217,7 @@
     "summary": "Trend M15 bullish / Momentum M5 bullish / RSI mendukung BUY / ADX menunjukkan tren / Harga di atas EMA20 / Candle konfirmasi bullish / Entry ditolak: harga terlalu jauh dari EMA20 / Entry ditolak: trend M15/H1/H4 tidak searah / Entry ditolak: belum ada breakout struktur 5 candle",
     "market_agent": "Multi-timeframe trend & momentum",
     "evaluator": "Closed-candle confluence scorer",
-    "risk_agent": "TAKESHI: PNL direset; risk harian mulai dari nol.",
+    "risk_agent": "Tidak ada posisi baru.",
     "side": "LONG",
     "reasons": [
       "Trend M15 bullish",
@@ -239,23 +239,23 @@
   },
   "risk_controls": {
     "one_position_only": true,
-    "daily_loss_pct": 0,
-    "drawdown_pct": 0,
+    "daily_loss_pct": 0.0,
+    "drawdown_pct": 0.0,
     "entry_locked": false,
     "paper_only": true,
     "entry_extension_limit_atr": 0.75,
-    "daily_loss_cap_idr": 5000000000,
-    "daily_loss_used_idr": 0
+    "daily_loss_cap_idr": 5000000000.0,
+    "daily_loss_used_idr": 0.0
   },
   "risk_monitor": {
-    "used_margin_idr": 0,
-    "floating_pnl_idr": 0,
-    "equity_with_floating_idr": 990363523850.7172,
-    "free_margin_idr": 990363523850.7172,
+    "used_margin_idr": 0.0,
+    "floating_pnl_idr": 0.0,
+    "equity_with_floating_idr": 1000000000000.0,
+    "free_margin_idr": 1000000000000.0,
     "margin_level_pct": null,
     "status": "NO_POSITION",
-    "margin_call_level_pct": 100,
-    "stop_out_level_pct": 50
+    "margin_call_level_pct": 100.0,
+    "stop_out_level_pct": 50.0
   },
   "_engine": {
     "version": 2,
@@ -443,7 +443,7 @@
     "day_key": "2026-12-29",
     "day_start_equity_idr": 1000000000000,
     "peak_equity_idr": 1000000000000,
-    "updated_wib": "2026-12-29 15:25:44",
+    "updated_wib": "2026-12-29 15:28:35",
     "pnl_reset_at": "2026-12-29T15:27:00+07:00"
   }
 }
