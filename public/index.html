@@ -3,10 +3,24 @@
 <style>
 :root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--line:#26364e;--muted:#91a4bf;--gold:#f5c451;--green:#38d996;--red:#ff7185}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:#eaf0f8;font:14px/1.5 Inter,system-ui,Segoe UI,sans-serif}header{padding:24px max(20px,calc((100vw - 1200px)/2));background:#101a2b;border-bottom:1px solid var(--line)}h1{margin:0;font-size:26px}header p,.muted{color:var(--muted)}main{max-width:1200px;margin:auto;padding:22px 18px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.panel,.metric{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}.metric small{display:block;color:var(--muted)}.metric strong{font-size:23px;display:block;margin-top:5px}.gold{color:var(--gold)}.good{color:var(--green)}.bad{color:var(--red)}.row{display:flex;gap:18px;flex-wrap:wrap}.row>div{flex:1;min-width:160px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600}.scroll{overflow:auto}.pill{display:inline-block;padding:3px 8px;border:1px solid var(--line);border-radius:20px;color:var(--gold)}h2{font-size:17px;margin:0 0 12px}.status{font-size:22px;font-weight:700}.empty{color:var(--muted);padding:15px 0}@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.grid{grid-template-columns:1fr 1fr}.metric strong{font-size:19px}header{padding:18px}}
-</style></head><body>
+.tfbtn{background:#1b2b43;color:#dce6f5;border:1px solid var(--line);border-radius:7px;padding:7px 12px;cursor:pointer}.tfbtn.active{background:#70551c;border-color:var(--gold);color:#fff}
+@media(max-width:600px){#goldChart{height:280px!important}}
+</style><script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js"></script></head><body>
 <header><h1>🟡 XAU Gold Agent <span class="pill">CLOUD PAPER</span></h1><p>Binance PAXGUSDT Perpetual · AI Market Hunter · Takeshi Kotegawa Risk Manager · Satu posisi aktif</p></header>
 <main><div id="notice" class="panel">Memuat data scanner…</div>
 <div class="grid" id="metrics"></div>
+<section class="panel">
+<h2>Live Gold Chart <span class="pill" id="chartTfLabel">M5</span></h2>
+<div class="row" style="align-items:center;margin-bottom:12px">
+ <div style="flex:0 0 auto"><div id="livePrice" class="status gold">Memuat harga…</div><small id="liveChange" class="muted">PAXGUSDT · Binance Spot proxy</small></div>
+ <div style="flex:1"></div>
+ <div style="flex:0 0 auto;display:flex;gap:6px;flex-wrap:wrap">
+  <button class="tfbtn active" data-tf="5m">M5</button><button class="tfbtn" data-tf="15m">M15</button><button class="tfbtn" data-tf="1h">H1</button><button class="tfbtn" data-tf="4h">H4</button>
+ </div>
+</div>
+<div id="goldChart" style="height:360px;width:100%"></div>
+<div id="chartStatus" class="muted" style="margin-top:8px">Menghubungkan ke data pasar Binance…</div>
+</section>
 <section class="panel"><h2>AI Agent Decision</h2><div id="decision" class="empty">Menunggu data…</div></section>
 <section class="panel"><h2>Posisi Aktif</h2><div id="position" class="empty">Tidak ada posisi aktif.</div></section>
 <section class="panel"><h2>AI Learning — Performa Keseluruhan</h2><div id="overall" class="row"></div></section>
@@ -16,6 +30,57 @@
 <section class="panel"><h2>Riwayat Trading Terakhir</h2><div class="scroll"><table id="trades"></table></div></section>
 <p class="muted">Data proxy PAXGUSDT, bukan quote CFD XAUUSD Exness. Paper trading saja. GitHub Actions berjalan terjadwal dan dapat terlambat. Win rate hanya menghitung transaksi tertutup; expectancy = rata-rata PNL bersih per trade.</p></main>
 <script>
+let liveChart=null,candleSeries=null,activeTf='5m',chartReady=false,chartResize=null;
+const binanceBase='https://data-api.binance.vision';
+const chartFmt=n=>Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+async function loadLiveChart(){
+ const status=document.getElementById('chartStatus');
+ try{
+  const u=binanceBase+'/api/v3/klines?symbol=PAXGUSDT&interval='+activeTf+'&limit=300';
+  const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);
+  const rows=await r.json();
+  const candles=rows.map(k=>({time:Math.floor(k[0]/1000),open:+k[1],high:+k[2],low:+k[3],close:+k[4]}));
+  if(!chartReady){
+   const el=document.getElementById('goldChart');
+   liveChart=LightweightCharts.createChart(el,{width:el.clientWidth,height:el.clientHeight,layout:{background:{color:'#121d30'},textColor:'#c7d4e7'},grid:{vertLines:{color:'#1d2b40'},horzLines:{color:'#1d2b40'}},rightPriceScale:{borderColor:'#35465f'},timeScale:{borderColor:'#35465f',timeVisible:true,secondsVisible:false},crosshair:{mode:LightweightCharts.CrosshairMode.Normal}});
+   candleSeries=liveChart.addCandlestickSeries({upColor:'#38d996',downColor:'#ff7185',borderUpColor:'#38d996',borderDownColor:'#ff7185',wickUpColor:'#38d996',wickDownColor:'#ff7185'});
+   chartReady=true;
+   if(window.ResizeObserver){chartResize=new ResizeObserver(entries=>{for(const e of entries)liveChart.applyOptions({width:Math.floor(e.contentRect.width)});});chartResize.observe(el);}
+  }
+  candleSeries.setData(candles);
+  const last=candles[candles.length-1];
+  document.getElementById('livePrice').textContent='(n,d=2)=>Number(n||0).toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});
+const money=n=>'Rp'+fmt(n,0);
+const pct=n=>fmt(n,1)+'%';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function table(el,heads,rows){document.getElementById(el).innerHTML='<thead><tr>'+heads.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+(rows.length?rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join(''):'<tr><td colspan="'+heads.length+'" class="empty">Belum cukup data transaksi.</td></tr>')+'</tbody>'}
+fetch('./data/state.json?ts='+Date.now()).then(r=>{if(!r.ok)throw Error('State belum tersedia');return r.json()}).then(d=>{
+ const s=d.stats||{},p=d.position,closed=d.trades||[],a=d.analytics||{};
+ document.getElementById('notice').innerHTML='<span class="good">● DATA TERBARU</span> · Scan: '+esc(d.updated_wib||'-')+' WIB · Sumber: Binance USDⓈ-M · '+esc(d.symbol||'PAXGUSDT');
+ const ms=[['Equity',money(d.equity_idr)],['PNL Bersih',money(d.total_pnl_idr),d.total_pnl_idr>=0?'good':'bad'],['Cash / Saldo',money(d.cash_idr)],['Win Rate',pct(s.win_rate||0)],['Leverage Simulasi',(d.settings?.leverage||10)+'x'],['Trade Closed',s.closed||0],['Expectancy',money(s.expectancy_idr||0)],['Max Drawdown',pct(s.max_drawdown_pct||0)]];
+ document.getElementById('metrics').innerHTML=ms.map(m=>'<div class="metric"><small>'+m[0]+'</small><strong class="'+(m[2]||'')+'">'+m[1]+'</strong></div>').join('');
+ document.getElementById('decision').innerHTML='<div class="status gold">'+esc(d.decision?.status||'WAIT')+' · Score '+esc(d.decision?.score??0)+'/100</div><p>'+esc(d.decision?.summary||'Belum ada evaluasi.')+'</p><p class="muted">Market Hunter: '+esc(d.decision?.market_agent||'-')+' · Evaluator: '+esc(d.decision?.evaluator||'-')+' · Takeshi: '+esc(d.decision?.risk_agent||'-')+'</p>';
+ document.getElementById('position').innerHTML=p?'<b>'+esc(p.side)+' '+esc(p.symbol)+'</b> · Entry '+fmt(p.entry)+' · Mark '+fmt(p.mark_price)+' · SL '+fmt(p.stop_loss)+' · TP '+fmt(p.take_profit)+'<br>Qty '+fmt(p.qty,6)+' · Margin '+money(p.margin_idr)+' · Unrealized PNL '+money(p.unrealized_pnl_idr):'Tidak ada posisi aktif.';
+ document.getElementById('overall').innerHTML=[['Closed trades',s.closed||0],['Win',s.wins||0],['Loss',s.losses||0],['Break-even',s.break_even||0],['Avg win',money(s.avg_win_idr)],['Avg loss',money(s.avg_loss_idr)],['Profit factor',s.profit_factor==null?'—':fmt(s.profit_factor)],['Expectancy / trade',money(s.expectancy_idr)]].map(x=>'<div><small class="muted">'+x[0]+'</small><br><b>'+x[1]+'</b></div>').join('');
+ table('hours',['Jam WIB','Closed','Win rate','Expectancy / trade'],(a.by_hour||[]).map(x=>[x.label,x.closed,pct(x.win_rate),money(x.expectancy_idr)]));
+ table('durations',['Durasi posisi','Closed','Win rate','Expectancy / trade'],(a.by_duration||[]).map(x=>[x.label,x.closed,pct(x.win_rate),money(x.expectancy_idr)]));
+ table('segments',['Kategori','Closed','Win rate','Expectancy / trade'],[...(a.by_session||[]),...(a.by_side||[])].map(x=>[esc(x.label),x.closed,pct(x.win_rate),money(x.expectancy_idr)]));
+ table('trades',['Waktu Entry WIB','Arah','Entry → Exit','Durasi','PNL bersih','Hasil','Score'],closed.slice(-30).reverse().map(t=>[esc(t.entry_wib),esc(t.side),fmt(t.entry)+' → '+fmt(t.exit),esc(t.duration_label),'<span class="'+(t.net_pnl_usdt>=0?'good':'bad')+'">'+money(t.net_pnl_idr)+'</span>',esc(t.result),t.score]));
+}).catch(e=>{document.getElementById('notice').innerHTML='<span class="bad">DATA BELUM TERSEDIA</span> · '+esc(e.message)+' · Jalankan workflow GitHub Actions terlebih dahulu.'});
+</script></body></html>
++chartFmt(last.close);
+  document.getElementById('liveChange').textContent='PAXGUSDT · Candle '+activeTf.toUpperCase()+' · Harga token emas (proxy)';
+  document.getElementById('chartTfLabel').textContent=activeTf.toUpperCase();
+  status.textContent='Grafik diperbarui '+new Date().toLocaleTimeString('id-ID',{timeZone:'Asia/Jakarta'})+' WIB · '+candles.length+' candle';
+ }catch(e){status.textContent='Grafik belum dapat dimuat: '+e.message+' · Coba refresh.';}
+}
+document.addEventListener('DOMContentLoaded',()=>{
+ document.querySelectorAll('.tfbtn').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.tfbtn').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+  activeTf=b.dataset.tf;loadLiveChart();
+ }));
+ loadLiveChart();setInterval(loadLiveChart,15000);
+});
 const fmt=(n,d=2)=>Number(n||0).toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});
 const money=n=>'Rp'+fmt(n,0);
 const pct=n=>fmt(n,1)+'%';
