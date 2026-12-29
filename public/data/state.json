@@ -1,9 +1,9 @@
 {
   "version": 2,
   "symbol": "PAXGUSDT",
-  "updated_wib": "2026-12-29 13:00:42",
-  "price": 3596.59,
-  "price_time": "2026-12-29T05:59:59.999000+00:00",
+  "updated_wib": "2026-12-29 13:05:28",
+  "price": 3594.13,
+  "price_time": "2026-12-29T06:04:59.999000+00:00",
   "equity_idr": 974779.1798044929,
   "cash_idr": 974779.1798044929,
   "total_pnl_idr": -25220.82019550714,
@@ -202,8 +202,8 @@
   },
   "decision": {
     "status": "WAIT",
-    "score": 70,
-    "summary": "Trend M15 bullish / Momentum M5 bullish / RSI mendukung BUY / ADX menunjukkan tren / Harga di atas EMA20 / Candle konfirmasi bullish / Entry ditolak: harga terlalu jauh dari EMA20",
+    "score": 65,
+    "summary": "Trend M15 bullish / Momentum M5 bullish / RSI mendukung BUY / ADX menunjukkan tren / Harga di atas EMA20 / Entry ditolak: harga terlalu jauh dari EMA20",
     "market_agent": "Multi-timeframe trend & momentum",
     "evaluator": "Closed-candle confluence scorer",
     "risk_agent": "Takeshi: ENTRY DIKUNCI — batas rugi harian/drawdown tercapai.",
@@ -214,7 +214,6 @@
       "RSI mendukung BUY",
       "ADX menunjukkan tren",
       "Harga di atas EMA20",
-      "Candle konfirmasi bullish",
       "Entry ditolak: harga terlalu jauh dari EMA20"
     ]
   },
@@ -378,10 +377,10 @@
       }
     ],
     "position": null,
-    "processed_candle": "2026-12-29T05:59:59.999000+00:00",
+    "processed_candle": "2026-12-29T06:04:59.999000+00:00",
     "day_key": "2026-12-29",
     "day_start_equity_idr": 1000000,
     "peak_equity_idr": 1000000,
-    "updated_wib": "2026-12-29 13:00:42"
+    "updated_wib": "2026-12-29 13:05:28"
   }
 }
