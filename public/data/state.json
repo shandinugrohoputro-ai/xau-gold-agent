@@ -1,9 +1,9 @@
 {
   "version": 3,
   "symbol": "PAXGUSDT",
-  "updated_wib": "2026-12-30 05:20:32",
+  "updated_wib": "2026-12-30 05:25:31",
   "scan_status": "SUCCESS",
-  "next_scan_wib": "2026-12-30 05:25:32",
+  "next_scan_wib": "2026-12-30 05:30:31",
   "takeshi": {
     "pnl_today_net_idr": 0.0,
     "nominal_entry_today_idr": 0.0,
@@ -13,8 +13,8 @@
     "active_stop_risk_idr": 0.0,
     "portfolio_risk_cap_idr": 20000000000.0
   },
-  "price": 3530.12,
-  "price_time": "2026-12-29T22:19:59.999000+00:00",
+  "price": 3530.07,
+  "price_time": "2026-12-29T22:24:59.999000+00:00",
   "equity_idr": 1000000000000.0,
   "cash_idr": 1000000000000,
   "total_pnl_idr": 0.0,
@@ -213,8 +213,8 @@
   },
   "decision": {
     "status": "WAIT",
-    "score": 70,
-    "summary": "Trend M15 bearish / Trend H1 bearish / Trend H4 bearish / Momentum M5 bearish / ADX menunjukkan tren / Entry ditolak: harga terlalu jauh dari EMA20 / Entry ditolak: belum ada breakout struktur 5 candle",
+    "score": 75,
+    "summary": "Trend M15 bearish / Trend H1 bearish / Trend H4 bearish / Momentum M5 bearish / ADX menunjukkan tren / Candle konfirmasi bearish / Entry ditolak: harga terlalu jauh dari EMA20 / Entry ditolak: belum ada breakout struktur 5 candle",
     "market_agent": "Multi-timeframe trend & momentum",
     "evaluator": "Closed-candle confluence scorer",
     "risk_agent": "Tidak ada posisi baru.",
@@ -225,6 +225,7 @@
       "Trend H4 bearish",
       "Momentum M5 bearish",
       "ADX menunjukkan tren",
+      "Candle konfirmasi bearish",
       "Entry ditolak: harga terlalu jauh dari EMA20",
       "Entry ditolak: belum ada breakout struktur 5 candle"
     ]
@@ -437,11 +438,11 @@
       }
     ],
     "position": null,
-    "processed_candle": "2026-12-29T22:19:59.999000+00:00",
+    "processed_candle": "2026-12-29T22:24:59.999000+00:00",
     "day_key": "2026-12-30",
     "day_start_equity_idr": 1000000000000,
     "peak_equity_idr": 1000000000000,
-    "updated_wib": "2026-12-30 05:20:32",
+    "updated_wib": "2026-12-30 05:25:31",
     "pnl_reset_at": "2026-12-29T15:27:00+07:00"
   }
 }
