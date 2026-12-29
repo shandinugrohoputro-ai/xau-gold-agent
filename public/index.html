@@ -78,7 +78,7 @@ async function loadState(){
   table('hours',['Jam WIB','Closed','Win rate','Expectancy / trade'],(a.by_hour||[]).map(x=>[esc(x.label),x.closed,pct(x.win_rate),money(x.expectancy_idr)]));
   table('durations',['Durasi posisi','Closed','Win rate','Expectancy / trade'],(a.by_duration||[]).map(x=>[esc(x.label),x.closed,pct(x.win_rate),money(x.expectancy_idr)]));
   table('segments',['Kategori','Closed','Win rate','Expectancy / trade'],[...(a.by_session||[]),...(a.by_side||[])].map(x=>[esc(x.label),x.closed,pct(x.win_rate),money(x.expectancy_idr)]));
-  table('trades',['Waktu Entry WIB','Arah','Entry → Exit','Durasi','PNL bersih','Hasil','Score'],closed.slice(-30).reverse().map(t=>[esc(t.entry_wib),esc(t.side),fmt(t.entry)+' → '+fmt(t.exit),esc(t.duration_label),'<span class="'+(t.net_pnl_usdt>=0?'good':'bad')+'">'+money(t.net_pnl_idr)+'</span>',esc(t.result),t.score]));
+  table('trades',['Waktu Entry WIB','Waktu Tutup WIB','Arah','Harga Entry → Exit','Durasi','PNL bersih','Hasil','Score'],closed.slice(-30).reverse().map(t=>[esc(t.entry_wib),esc(t.exit_wib||'-'),esc(t.side),fmt(t.entry)+' → '+fmt(t.exit),esc(t.duration_label),'<span class="'+(t.net_pnl_usdt>=0?'good':'bad')+'">'+money(t.net_pnl_idr)+'</span>',esc(t.result),t.score]));
  }catch(e){el.innerHTML='<span class="bad">GAGAL MEMUAT DATA</span> · '+esc(e.message);}
 }
 let chart=null,series=null,tf='5m',chartInitialized=false,resizeObserver=null;
