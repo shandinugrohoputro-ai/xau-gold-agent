@@ -1,7 +1,7 @@
 {
   "version": 2,
   "symbol": "PAXGUSDT",
-  "updated_wib": "2026-12-29 12:10:35",
+  "updated_wib": "2026-12-29 12:13:57",
   "price": 3585.9,
   "price_time": "2026-12-29T05:09:59.999000+00:00",
   "equity_idr": 978820.4314787161,
@@ -207,7 +207,18 @@
     "daily_loss_pct": 1.6507504369636532,
     "drawdown_pct": 1.6507504369636532,
     "entry_locked": false,
-    "paper_only": true
+    "paper_only": true,
+    "entry_extension_limit_atr": 1
+  },
+  "risk_monitor": {
+    "used_margin_idr": 379339.46164796746,
+    "floating_pnl_idr": -4672.0641516473825,
+    "equity_with_floating_idr": 978820.4314787161,
+    "free_margin_idr": 599480.9698307486,
+    "margin_level_pct": 258.0328519543996,
+    "status": "SAFE",
+    "margin_call_level_pct": 100.0,
+    "stop_out_level_pct": 50.0
   },
   "_engine": {
     "version": 2,
@@ -333,6 +344,6 @@
     "day_key": "2026-12-29",
     "day_start_equity_idr": 1000000,
     "peak_equity_idr": 1000000,
-    "updated_wib": "2026-12-29 12:10:35"
+    "updated_wib": "2026-12-29 12:13:57"
   }
 }
