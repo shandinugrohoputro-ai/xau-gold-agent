@@ -2,7 +2,7 @@
   "project_name": "XAU Gold Agent Cloud",
   "symbol": "PAXGUSDT",
   "market": "BINANCE_SPOT_PAXGUSDT_PRICE_PROXY",
-  "starting_capital_idr": 1000000,
+  "starting_capital_idr": 1000000000000,
   "usd_idr": 16000,
   "leverage": 10,
   "max_leverage": 75,
