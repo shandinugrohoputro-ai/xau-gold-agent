@@ -176,28 +176,37 @@ def duration_bucket(m):
     if m<240:return "1–4h"
     return ">4h"
 
-def open_position(state, decision, when):
-    equity_usdt=max(0,state["equity_idr"])/float(CFG["usd_idr"])
-    risk_budget=equity_usdt*float(CFG["risk_per_trade_pct"])/100
+def open_position(state, decision, when, daily_risk_remaining_usdt):
+    equity_usdt=max(0.0,float(state["equity_idr"]))/float(CFG["usd_idr"])
     entry=float(decision["entry"]); stop=float(decision["stop_loss"])
     stop_gap=abs(entry-stop)
-    if equity_usdt<=0 or stop_gap<=0 or risk_budget<=0:return "SKIP: equity/risk tidak valid"
-    risk_qty=risk_budget/stop_gap
+    fee_rate=float(CFG["fee_rate_per_side"])
+    # Reserve entry fee, exit fee at SL, and a configurable adverse-fill buffer.
+    slippage=float(CFG.get("slippage_buffer_pct",0.0002))
+    per_unit_risk=stop_gap + entry*fee_rate + stop*fee_rate + (entry+stop)*slippage
+    requested_risk=equity_usdt*float(CFG["risk_per_trade_pct"])/100
+    risk_budget=min(requested_risk,max(0.0,float(daily_risk_remaining_usdt)))
+    if equity_usdt<=0 or stop_gap<=0 or per_unit_risk<=0 or risk_budget<=0:
+        return "SKIP: risk budget harian habis atau parameter posisi tidak valid"
     leverage=min(float(CFG["leverage"]),float(CFG["max_leverage"]))
-    max_notional=equity_usdt*leverage
-    qty=min(risk_qty,max_notional/entry)
+    max_notional=equity_usdt*float(CFG.get("max_position_notional_multiple",2.0))
+    qty=min(risk_budget/per_unit_risk,max_notional/entry)
     if qty<=0:return "SKIP: ukuran posisi nol"
-    notional=qty*entry; margin=notional/leverage
-    entry_fee=notional*float(CFG["fee_rate_per_side"])
-    # Entry/exit fees are charged exactly once when the simulated trade closes.
+    notional=qty*entry
+    margin=notional/leverage
+    entry_fee=notional*fee_rate
+    estimated_stop_loss=(stop_gap*qty)+entry_fee+(stop*qty*fee_rate)+((entry+stop)*qty*slippage)
+    if estimated_stop_loss>risk_budget+1e-6:
+        return "SKIP: estimasi kerugian bersih melewati anggaran risiko"
     state["cash_idr"]=state["equity_idr"]-margin*float(CFG["usd_idr"])-entry_fee*float(CFG["usd_idr"])
     state["position"]={"symbol":CFG["symbol"],"side":decision["side"],"entry":entry,
       "mark_price":entry,"stop_loss":stop,"take_profit":float(decision["take_profit"]),
       "qty":qty,"leverage":leverage,"notional_usdt":notional,"margin_usdt":margin,
       "margin_idr":margin*float(CFG["usd_idr"]),"risk_budget_usdt":risk_budget,
-      "entry_fee":entry_fee,"entry_time":when,"entry_time_iso":when.isoformat(),
+      "estimated_stop_loss_usdt":estimated_stop_loss,"entry_fee":entry_fee,
+      "entry_time":when,"entry_time_iso":when.isoformat(),
       "score":decision["score"],"reasons":decision["reasons"],"entry_hour_wib":when.astimezone(WIB).hour}
-    return f"Simulasi buka {decision['side']}"
+    return f"Simulasi buka {decision['side']} · risiko bersih dibatasi"
 
 def calc_stats(trades):
     n=len(trades); wins=[t for t in trades if t["net_pnl_usdt"]>0.005]
@@ -258,14 +267,28 @@ def main():
             if margin_now["status"]=="STOP_OUT":
                 close_position(state,price,dt,"TAKESHI_STOP_OUT")
     state["processed_candle"]=candle_id
-    daily_loss=max(0,(state["day_start_equity_idr"]-state["equity_idr"])/max(1,state["day_start_equity_idr"])*100)
-    drawdown=max(0,(state["peak_equity_idr"]-state["equity_idr"])/max(1,state["peak_equity_idr"])*100)
-    circuit=daily_loss>=float(CFG["max_daily_loss_pct"]) or drawdown>=float(CFG["max_drawdown_pct"])
+    # Daily circuit breaker uses the same hard IDR cap displayed by Takeshi.
+    today_wib=now.astimezone(WIB).date().isoformat()
+    today_trades=[t for t in state["trades"] if str(t.get("entry_wib","")).startswith(today_wib)]
+    nominal_today_usdt=sum(float(t.get("notional_usdt",0)) for t in today_trades)
+    if state.get("position") and isinstance(state["position"].get("entry_time"),datetime):
+        if state["position"]["entry_time"].astimezone(WIB).date().isoformat()==today_wib:
+            nominal_today_usdt+=float(state["position"].get("notional_usdt",0))
+    realized_today_idr=sum(float(t.get("net_pnl_idr",0)) for t in state["trades"] if str(t.get("exit_wib","")).startswith(today_wib))
+    floating_today_idr=(floating_net_usdt(state["position"],price)*float(CFG["usd_idr"])) if state.get("position") else 0.0
+    nominal_today_idr=nominal_today_usdt*float(CFG["usd_idr"])
+    capital_daily_cap=float(CFG["starting_capital_idr"])*float(CFG.get("daily_loss_cap_capital_pct",0.5))/100
+    daily_loss_cap_idr=min(nominal_today_idr*float(CFG.get("daily_loss_cap_nominal_pct",2.0))/100,capital_daily_cap) if nominal_today_idr>0 else capital_daily_cap
+    daily_loss_used_idr=max(0.0,-(realized_today_idr+floating_today_idr))
+    daily_risk_remaining_idr=max(0.0,daily_loss_cap_idr-daily_loss_used_idr)
+    daily_loss=max(0.0,daily_loss_used_idr/max(1.0,float(state["day_start_equity_idr"]))*100)
+    drawdown=max(0.0,(state["peak_equity_idr"]-state["equity_idr"])/max(1.0,state["peak_equity_idr"])*100)
+    circuit=daily_loss_used_idr>=daily_loss_cap_idr or drawdown>=float(CFG["max_drawdown_pct"])
     action="Tidak ada posisi baru."
     if not state.get("position") and not circuit and decision["status"].startswith("SETUP_"):
-        action=open_position(state,decision,dt)
+        action=open_position(state,decision,dt,daily_risk_remaining_idr/float(CFG["usd_idr"]))
     elif circuit:
-        action="Takeshi: ENTRY DIKUNCI — batas rugi harian/drawdown tercapai."
+        action="TAKESHI: ENTRY DIKUNCI — batas rugi harian tercapai."
     unreal=0
     if state.get("position"):
         p=state["position"]; p["mark_price"]=price
@@ -289,13 +312,14 @@ def main():
     today_wib=now.astimezone(WIB).date().isoformat()
     today_trades=[t for t in closed if str(t.get("entry_wib","")).startswith(today_wib)]
     nominal_today_usdt=sum(float(t.get("notional_usdt",0)) for t in today_trades)
-    if state.get("position") and state["position"].get("entry_time"):
+    if state.get("position") and isinstance(state["position"].get("entry_time"),datetime):
         if state["position"]["entry_time"].astimezone(WIB).date().isoformat()==today_wib:
             nominal_today_usdt+=float(state["position"].get("notional_usdt",0))
     realized_today_idr=sum(float(t.get("net_pnl_idr",0)) for t in closed if str(t.get("exit_wib","")).startswith(today_wib))
     pnl_today_net_idr=realized_today_idr+unreal*float(CFG["usd_idr"])
     nominal_today_idr=nominal_today_usdt*float(CFG["usd_idr"])
-    daily_loss_cap_idr=min(nominal_today_idr*0.02,float(CFG["starting_capital_idr"])*0.005) if nominal_today_idr>0 else 0.0
+    capital_daily_cap=float(CFG["starting_capital_idr"])*float(CFG.get("daily_loss_cap_capital_pct",0.5))/100
+    daily_loss_cap_idr=min(nominal_today_idr*float(CFG.get("daily_loss_cap_nominal_pct",2.0))/100,capital_daily_cap) if nominal_today_idr>0 else capital_daily_cap
     daily_loss_used_idr=max(0.0,-pnl_today_net_idr)
     daily_loss_cap_usage_pct=daily_loss_used_idr/daily_loss_cap_idr*100 if daily_loss_cap_idr>0 else 0.0
     active_stop_risk_idr=0.0
@@ -320,7 +344,7 @@ def main():
       "settings":{"starting_capital_idr":CFG["starting_capital_idr"],"leverage":CFG["leverage"],
        "risk_per_trade_pct":CFG["risk_per_trade_pct"],"max_daily_loss_pct":CFG["max_daily_loss_pct"]},
       "risk_controls":{"one_position_only":True,"daily_loss_pct":daily_loss,"drawdown_pct":drawdown,
-       "entry_locked":circuit,"paper_only":True,"entry_extension_limit_atr":CFG.get("max_entry_extension_atr",1.0)},
+       "entry_locked":circuit,"paper_only":True,"entry_extension_limit_atr":CFG.get("max_entry_extension_atr",1.0),"daily_loss_cap_idr":daily_loss_cap_idr,"daily_loss_used_idr":daily_loss_used_idr},
       "risk_monitor":{**risk_monitor,"margin_call_level_pct":float(CFG.get("margin_call_level_pct",100)),
        "stop_out_level_pct":float(CFG.get("stop_out_level_pct",50))}}
     # Keep dashboard payload and engine ledger together in the same JSON.
