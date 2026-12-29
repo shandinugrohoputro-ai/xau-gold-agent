@@ -31,3 +31,14 @@ A separate XAUUSD analysis and risk-control project. V1 is signal-only: it reads
 - Verify tick size/value, contract size, volume minimum/step, spread and margin with your broker.
 - Rp1m may be too small for the broker's minimum XAUUSD lot at the selected stop distance. In that case the correct action is SKIP, not forcing a trade.
 - This is software for analysis and simulation, not a profit guarantee or investment advice.
+
+## Exness MT5 demo integration
+1. Install Exness MT5 from your Exness Personal Area and sign in to an Exness **Demo** account.
+2. Open Market Watch, right-click and choose Show All. Confirm the exact gold symbol name; do not assume it is always `XAUUSD`.
+3. Copy `.env.example` to `.env` and set `MT5_SYMBOL` to the exact Market Watch symbol.
+4. Run `python scripts/mt5_diagnostics.py` first. It prints account mode/currency and the broker-reported symbol contract/tick/volume properties. It does not print credentials.
+5. Only if diagnostics are valid, run `python scripts/scan_xau.py`.
+
+For Exness Standard Cent accounts, MT5 may report currency `USC`; the calculator converts the Rp1m planning capital to USC using the configured USD/IDR estimate. The broker-reported tick value is used for risk sizing. If your account uses another currency, the scanner fails closed rather than guessing.
+
+Never share your MT5 password or investor password in chat or commit them to this repository. This build does not send trade orders.
