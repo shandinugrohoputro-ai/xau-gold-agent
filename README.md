@@ -1,44 +1,49 @@
-# XAU Gold Agent
+# XAU Gold Agent — Cloud Paper Trading
 
-A separate XAUUSD analysis and risk-control project. V1 is signal-only: it reads MT5 market data, calculates a transparent technical setup and applies broker-aware position-risk checks. It never sends orders.
+GitHub-hosted, single-instrument gold-market proxy paper trader. It uses Binance USDⓈ-M PAXGUSDT perpetual public market data and never sends exchange orders.
 
-## Starting configuration
-- Planning capital: IDR 1,000,000
-- Risk budget: 0.5% per hypothetical trade
-- Daily loss guard: 2%
-- One hypothetical position maximum
-- M5 entry context, M15 and H1 trend confirmation
-- EMA, RSI, ATR and ADX
-- Skip if broker minimum lot exceeds the risk budget
+> **Important instrument note:** PAXG is a gold-backed token. PAXGUSDT is not the same instrument or quote feed as Exness XAUUSD CFD. Results are proxy backtest/paper results, not broker execution results.
 
-## Run on Windows with MetaTrader 5
-1. Install Python 3.11+ and your broker's MetaTrader 5 desktop terminal.
-2. Log in to a DEMO account and make sure the XAU symbol is visible in Market Watch.
-3. In PowerShell:
-   ```powershell
-   py -m venv .venv
-   .\.venv\Scripts\Activate.ps1
-   pip install -r requirements.txt
-   copy .env.example .env
-   python scripts/scan_xau.py
-   streamlit run app.py
-   ```
-4. Set `MT5_SYMBOL` to the broker's exact symbol (XAUUSD, GOLD, or a suffix variant).
+## Architecture
+- GitHub Actions scans the closed 5-minute candle on a scheduled workflow.
+- Public Binance Futures klines: M5, M15, H1, H4.
+- AI-style specialist agents: Market Hunter, Trade Evaluator, Takeshi Kotegawa risk manager, and trade-learning analytics. These are deterministic rule-based agents; no paid LLM/API key is required.
+- Exactly one open simulated position at a time; BUY/SELL (long/short).
+- Persistent trade ledger and account state in `public/data/state.json`.
+- GitHub Pages static dashboard in `public/index.html`.
 
-## Important
-- GitHub Actions is used for tests, not as an always-on MT5 terminal. MT5 integration requires Windows and a running terminal.
-- V1 has no order execution code. Do not add broker passwords or account credentials to GitHub.
-- Verify tick size/value, contract size, volume minimum/step, spread and margin with your broker.
-- Rp1m may be too small for the broker's minimum XAUUSD lot at the selected stop distance. In that case the correct action is SKIP, not forcing a trade.
-- This is software for analysis and simulation, not a profit guarantee or investment advice.
+## Initial simulation settings
+- Starting capital: IDR 1,000,000
+- USD/IDR planning conversion: 16,000 (configurable; fixed estimate, not a live FX quote)
+- Default simulated leverage: 10x; configurable up to 75x, the announced maximum for this Binance contract at launch. Actual exchange limits may change.
+- Risk budget: 0.5% of current equity per trade
+- Daily loss guard: 2%; equity drawdown circuit breaker: 10%
+- One position only; no averaging down, no martingale, no real orders
+- Fees modeled at 0.05% per side; funding is not yet modeled and must be added before interpreting long-duration results.
 
-## Exness MT5 demo integration
-1. Install Exness MT5 from your Exness Personal Area and sign in to an Exness **Demo** account.
-2. Open Market Watch, right-click and choose Show All. Confirm the exact gold symbol name; do not assume it is always `XAUUSD`.
-3. Copy `.env.example` to `.env` and set `MT5_SYMBOL` to the exact Market Watch symbol.
-4. Run `python scripts/mt5_diagnostics.py` first. It prints account mode/currency and the broker-reported symbol contract/tick/volume properties. It does not print credentials.
-5. Only if diagnostics are valid, run `python scripts/scan_xau.py`.
+## Enable GitHub Pages
+1. Open repository **Settings → Pages**.
+2. Under **Build and deployment**, choose **GitHub Actions**.
+3. Save. The workflow publishes the `public/` folder.
+4. Open **Actions → XAU Gold Cloud Paper Agent** and run workflow once with **Run workflow**, or wait for the schedule.
 
-For Exness Standard Cent accounts, MT5 may report currency `USC`; the calculator converts the Rp1m planning capital to USC using the configured USD/IDR estimate. The broker-reported tick value is used for risk sizing. If your account uses another currency, the scanner fails closed rather than guessing.
+Dashboard URL:
+`https://shandinugrohoputro-ai.github.io/xau-gold-agent/`
 
-Never share your MT5 password or investor password in chat or commit them to this repository. This build does not send trade orders.
+## Data and learning
+Each completed trade stores entry/exit timestamps, side, prices, quantity, leverage, margin, SL/TP, gross/net PNL, fees, duration, entry hour (WIB), session, strategy score, reason, and R-multiple. Dashboard analytics report win rate and expectancy by WIB entry hour, holding duration, weekday, side, and session. Open positions are excluded from closed-trade win rate and expectancy.
+
+Expectancy is calculated as average net PNL per closed trade and also as:
+`(win probability × average win) − (loss probability × average absolute loss)`.
+Break-even trades are reported separately.
+
+## Safety / limitations
+- Paper simulation only. No API key, private credentials, exchange order, Exness, or MT5 connection.
+- A 10x leverage setting is a simulation parameter, not a recommendation. Leverage magnifies losses; the risk budget sizes the position and leverage caps its notional exposure.
+- If price data is stale/unavailable, the scanner fails closed and does not invent a price.
+- GitHub scheduled workflows are best-effort and can run late; this is not a tick-level real-time trading server.
+- Historical outcomes do not guarantee future performance. Not investment advice.
+
+## Local tests (optional)
+`pip install -r requirements.txt`
+`pytest -q`
