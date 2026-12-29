@@ -7,16 +7,16 @@
   "takeshi": {
     "pnl_today_net_idr": -25220.820195507164,
     "nominal_entry_today_idr": 10342701.077299418,
-    "daily_loss_cap_idr": 5000.0,
+    "daily_loss_cap_idr": 5000,
     "daily_loss_used_idr": 25220.820195507164,
     "daily_loss_cap_usage_pct": 504.4164039101433,
-    "active_stop_risk_idr": 0.0,
-    "portfolio_risk_cap_idr": 20000.0
+    "active_stop_risk_idr": 0,
+    "portfolio_risk_cap_idr": 20000000000
   },
   "price": 3597.64,
   "price_time": "2026-12-29T07:34:59.999000+00:00",
-  "equity_idr": 974779.1798044929,
-  "cash_idr": 974779.1798044929,
+  "equity_idr": 999999974779.1798,
+  "cash_idr": 999999974779.1798,
   "total_pnl_idr": -25220.82019550714,
   "position": null,
   "trades": [
@@ -28,7 +28,7 @@
       "stop_loss": 3590.591875059435,
       "take_profit": 3576.3735415676083,
       "qty": 0.05860977545732695,
-      "leverage": 10.0,
+      "leverage": 10,
       "notional_usdt": 210.13128355613603,
       "margin_usdt": 21.013128355613603,
       "margin_idr": 336210.05368981767,
@@ -53,7 +53,7 @@
       "fees_usdt": 0.21028753355613602,
       "net_pnl_usdt": -0.522787533556136,
       "net_pnl_idr": -8364.600536898177,
-      "duration_minutes": 20.0,
+      "duration_minutes": 20,
       "duration_label": "15–30m",
       "entry_wib": "2026-12-29 10:34:59",
       "weekday_wib": "Tuesday",
@@ -70,7 +70,7 @@
       "stop_loss": 3588.728495977234,
       "take_profit": 3603.6391733712767,
       "qty": 0.05542087800894133,
-      "leverage": 10.0,
+      "leverage": 10,
       "notional_usdt": 199.200370245098,
       "margin_usdt": 19.9200370245098,
       "margin_idr": 318720.5923921568,
@@ -95,7 +95,7 @@
       "fees_usdt": 0.19904542721393187,
       "net_pnl_usdt": -0.5089314895461512,
       "net_pnl_idr": -8142.903832738419,
-      "duration_minutes": 50.0,
+      "duration_minutes": 50,
       "duration_label": "30–60m",
       "entry_wib": "2026-12-29 10:54:59",
       "weekday_wib": "Tuesday",
@@ -112,7 +112,7 @@
       "stop_loss": 3589.717406607781,
       "take_profit": 3577.324322320366,
       "qty": 0.06613180873176247,
-      "leverage": 10.0,
+      "leverage": 10,
       "notional_usdt": 237.08716352997968,
       "margin_usdt": 23.708716352997968,
       "margin_idr": 379339.46164796746,
@@ -137,7 +137,7 @@
       "fees_usdt": 0.23724083423242193,
       "net_pnl_usdt": -0.5445822391169105,
       "net_pnl_idr": -8713.315825870568,
-      "duration_minutes": 35.0,
+      "duration_minutes": 35,
       "duration_label": "30–60m",
       "entry_wib": "2026-12-29 11:59:59",
       "weekday_wib": "Tuesday",
@@ -152,11 +152,11 @@
     "wins": 0,
     "losses": 3,
     "break_even": 0,
-    "win_rate": 0.0,
+    "win_rate": 0,
     "avg_win_idr": 0,
     "avg_loss_idr": 8406.940065169054,
     "expectancy_idr": -8406.940065169054,
-    "profit_factor": 0.0,
+    "profit_factor": 0,
     "max_drawdown_pct": 2.522082019550714
   },
   "analytics": {
@@ -164,13 +164,13 @@
       {
         "label": "10:00–10:59 WIB",
         "closed": 2,
-        "win_rate": 0.0,
+        "win_rate": 0,
         "expectancy_idr": -8253.752184818299
       },
       {
         "label": "11:00–11:59 WIB",
         "closed": 1,
-        "win_rate": 0.0,
+        "win_rate": 0,
         "expectancy_idr": -8713.315825870568
       }
     ],
@@ -178,13 +178,13 @@
       {
         "label": "15–30m",
         "closed": 1,
-        "win_rate": 0.0,
+        "win_rate": 0,
         "expectancy_idr": -8364.600536898177
       },
       {
         "label": "30–60m",
         "closed": 2,
-        "win_rate": 0.0,
+        "win_rate": 0,
         "expectancy_idr": -8428.109829304492
       }
     ],
@@ -192,7 +192,7 @@
       {
         "label": "Asia",
         "closed": 3,
-        "win_rate": 0.0,
+        "win_rate": 0,
         "expectancy_idr": -8406.940065169054
       }
     ],
@@ -200,13 +200,13 @@
       {
         "label": "LONG",
         "closed": 1,
-        "win_rate": 0.0,
+        "win_rate": 0,
         "expectancy_idr": -8142.903832738419
       },
       {
         "label": "SHORT",
         "closed": 2,
-        "win_rate": 0.0,
+        "win_rate": 0,
         "expectancy_idr": -8538.958181384372
       }
     ]
@@ -228,35 +228,35 @@
     ]
   },
   "settings": {
-    "starting_capital_idr": 1000000,
+    "starting_capital_idr": 1000000000000,
     "leverage": 10,
     "risk_per_trade_pct": 0.5,
     "max_daily_loss_pct": 2
   },
   "risk_controls": {
     "one_position_only": true,
-    "daily_loss_pct": 2.522082019550714,
-    "drawdown_pct": 2.522082019550714,
-    "entry_locked": true,
+    "daily_loss_pct": 0.0000025220820190429688,
+    "drawdown_pct": 0.0000025220820190429688,
+    "entry_locked": false,
     "paper_only": true,
     "entry_extension_limit_atr": 1
   },
   "risk_monitor": {
-    "used_margin_idr": 0.0,
-    "floating_pnl_idr": 0.0,
+    "used_margin_idr": 0,
+    "floating_pnl_idr": 0,
     "equity_with_floating_idr": 974779.1798044929,
     "free_margin_idr": 974779.1798044929,
     "margin_level_pct": null,
     "status": "NO_POSITION",
-    "margin_call_level_pct": 100.0,
-    "stop_out_level_pct": 50.0
+    "margin_call_level_pct": 100,
+    "stop_out_level_pct": 50
   },
   "_engine": {
     "version": 2,
     "symbol": "PAXGUSDT",
-    "starting_capital_idr": 1000000,
-    "equity_idr": 974779.1798044929,
-    "cash_idr": 974779.1798044929,
+    "starting_capital_idr": 1000000000000,
+    "equity_idr": 999999974779.1798,
+    "cash_idr": 999999974779.1798,
     "total_pnl_idr": -25220.82019550714,
     "trades": [
       {
@@ -267,7 +267,7 @@
         "stop_loss": 3590.591875059435,
         "take_profit": 3576.3735415676083,
         "qty": 0.05860977545732695,
-        "leverage": 10.0,
+        "leverage": 10,
         "notional_usdt": 210.13128355613603,
         "margin_usdt": 21.013128355613603,
         "margin_idr": 336210.05368981767,
@@ -292,7 +292,7 @@
         "fees_usdt": 0.21028753355613602,
         "net_pnl_usdt": -0.522787533556136,
         "net_pnl_idr": -8364.600536898177,
-        "duration_minutes": 20.0,
+        "duration_minutes": 20,
         "duration_label": "15–30m",
         "entry_wib": "2026-12-29 10:34:59",
         "weekday_wib": "Tuesday",
@@ -309,7 +309,7 @@
         "stop_loss": 3588.728495977234,
         "take_profit": 3603.6391733712767,
         "qty": 0.05542087800894133,
-        "leverage": 10.0,
+        "leverage": 10,
         "notional_usdt": 199.200370245098,
         "margin_usdt": 19.9200370245098,
         "margin_idr": 318720.5923921568,
@@ -334,7 +334,7 @@
         "fees_usdt": 0.19904542721393187,
         "net_pnl_usdt": -0.5089314895461512,
         "net_pnl_idr": -8142.903832738419,
-        "duration_minutes": 50.0,
+        "duration_minutes": 50,
         "duration_label": "30–60m",
         "entry_wib": "2026-12-29 10:54:59",
         "weekday_wib": "Tuesday",
@@ -351,7 +351,7 @@
         "stop_loss": 3589.717406607781,
         "take_profit": 3577.324322320366,
         "qty": 0.06613180873176247,
-        "leverage": 10.0,
+        "leverage": 10,
         "notional_usdt": 237.08716352997968,
         "margin_usdt": 23.708716352997968,
         "margin_idr": 379339.46164796746,
@@ -376,7 +376,7 @@
         "fees_usdt": 0.23724083423242193,
         "net_pnl_usdt": -0.5445822391169105,
         "net_pnl_idr": -8713.315825870568,
-        "duration_minutes": 35.0,
+        "duration_minutes": 35,
         "duration_label": "30–60m",
         "entry_wib": "2026-12-29 11:59:59",
         "weekday_wib": "Tuesday",
@@ -389,8 +389,9 @@
     "position": null,
     "processed_candle": "2026-12-29T07:34:59.999000+00:00",
     "day_key": "2026-12-29",
-    "day_start_equity_idr": 1000000,
-    "peak_equity_idr": 1000000,
+    "day_start_equity_idr": 1000000000000,
+    "peak_equity_idr": 1000000000000,
     "updated_wib": "2026-12-29 14:35:26"
-  }
+  },
+  "starting_capital_idr": 1000000000000
 }
