@@ -282,12 +282,13 @@ def main():
     state["processed_candle"]=candle_id
     # Daily circuit breaker uses the same hard IDR cap displayed by Takeshi.
     today_wib=now.astimezone(WIB).date().isoformat()
-    today_trades=[t for t in state["trades"] if str(t.get("entry_wib","")).startswith(today_wib)]
+    active_trades=[t for t in state["trades"] if not t.get("archived_before_pnl_reset", False)]
+    today_trades=[t for t in active_trades if str(t.get("entry_wib","")).startswith(today_wib)]
     nominal_today_usdt=sum(float(t.get("notional_usdt",0)) for t in today_trades)
     if state.get("position") and isinstance(state["position"].get("entry_time"),datetime):
         if state["position"]["entry_time"].astimezone(WIB).date().isoformat()==today_wib:
             nominal_today_usdt+=float(state["position"].get("notional_usdt",0))
-    realized_today_idr=sum(float(t.get("net_pnl_idr",0)) for t in state["trades"] if str(t.get("exit_wib","")).startswith(today_wib))
+    realized_today_idr=sum(float(t.get("net_pnl_idr",0)) for t in active_trades if str(t.get("exit_wib","")).startswith(today_wib))
     floating_today_idr=(floating_net_usdt(state["position"],price)*float(CFG["usd_idr"])) if state.get("position") else 0.0
     nominal_today_idr=nominal_today_usdt*float(CFG["usd_idr"])
     capital_daily_cap=float(CFG["starting_capital_idr"])*float(CFG.get("daily_loss_cap_capital_pct",0.5))/100
@@ -309,10 +310,11 @@ def main():
     risk_monitor=margin_snapshot(state,price)
     margin_status=risk_monitor["status"]
     closed=state["trades"]
-    stats=calc_stats(closed)
-    # Recompute drawdown from realized equity curve.
+    active_closed=[t for t in closed if not t.get("archived_before_pnl_reset", False)]
+    stats=calc_stats(active_closed)
+    # Recompute drawdown only from trades since the latest PNL reset.
     curve=float(state["starting_capital_idr"]); peak=curve; maxdd=0
-    for t in closed:
+    for t in active_closed:
         curve+=float(t["net_pnl_idr"])
         peak=max(peak,curve)
         maxdd=max(maxdd,(peak-curve)/peak*100 if peak else 0)
@@ -323,12 +325,12 @@ def main():
     state["total_pnl_idr"]=state["equity_idr"]-state["starting_capital_idr"]
     # V36-style Takeshi daily risk snapshot (WIB day, net of estimated fees).
     today_wib=now.astimezone(WIB).date().isoformat()
-    today_trades=[t for t in closed if str(t.get("entry_wib","")).startswith(today_wib)]
+    today_trades=[t for t in active_closed if str(t.get("entry_wib","")).startswith(today_wib)]
     nominal_today_usdt=sum(float(t.get("notional_usdt",0)) for t in today_trades)
     if state.get("position") and isinstance(state["position"].get("entry_time"),datetime):
         if state["position"]["entry_time"].astimezone(WIB).date().isoformat()==today_wib:
             nominal_today_usdt+=float(state["position"].get("notional_usdt",0))
-    realized_today_idr=sum(float(t.get("net_pnl_idr",0)) for t in closed if str(t.get("exit_wib","")).startswith(today_wib))
+    realized_today_idr=sum(float(t.get("net_pnl_idr",0)) for t in active_closed if str(t.get("exit_wib","")).startswith(today_wib))
     pnl_today_net_idr=realized_today_idr+unreal*float(CFG["usd_idr"])
     nominal_today_idr=nominal_today_usdt*float(CFG["usd_idr"])
     capital_daily_cap=float(CFG["starting_capital_idr"])*float(CFG.get("daily_loss_cap_capital_pct",0.5))/100
@@ -350,7 +352,7 @@ def main():
       "price":price,"price_time":dt.isoformat(),"equity_idr":state["equity_idr"]+unreal*float(CFG["usd_idr"]),
       "cash_idr":state["cash_idr"],"total_pnl_idr":state["total_pnl_idr"]+unreal*float(CFG["usd_idr"]),
       "position":{**state["position"],"unrealized_pnl_idr":unreal*float(CFG["usd_idr"])} if state.get("position") else None,
-      "trades":closed[-500:],"stats":stats,"analytics":analytics(closed),
+      "trades":closed[-500:],"stats":stats,"analytics":analytics(active_closed),
       "decision":{"status":decision["status"],"score":decision["score"],"summary":decision["summary"],
        "market_agent":"Multi-timeframe trend & momentum","evaluator":"Closed-candle confluence scorer",
        "risk_agent":action,"side":decision.get("side"),"reasons":decision.get("reasons",[])},
