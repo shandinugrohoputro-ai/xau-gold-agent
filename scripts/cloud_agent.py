@@ -9,13 +9,13 @@ ROOT = Path(__file__).resolve().parents[1]
 CFG = json.loads((ROOT / "config/settings.json").read_text(encoding="utf-8"))
 STATE_PATH = ROOT / "public/data/state.json"
 WIB = ZoneInfo("Asia/Jakarta")
-BASE = "https://fapi.binance.com"
+BASE = "https://data-api.binance.vision"
 
 def now_utc():
     return datetime.now(timezone.utc)
 
 def fetch_klines(interval, limit=300):
-    url = f"{BASE}/fapi/v1/klines"
+    url = f"{BASE}/api/v3/klines"
     r = requests.get(url, params={"symbol": CFG["symbol"], "interval": interval, "limit": limit}, timeout=20)
     r.raise_for_status()
     rows = r.json()
