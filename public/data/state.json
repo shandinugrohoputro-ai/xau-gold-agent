@@ -1,28 +1,28 @@
 {
   "version": 3,
   "symbol": "PAXGUSDT",
-  "updated_wib": "2026-12-30 22:45:33",
+  "updated_wib": "2026-12-30 22:50:34",
   "scan_status": "SUCCESS",
-  "next_scan_wib": "2026-12-30 22:50:33",
+  "next_scan_wib": "2026-12-30 22:55:34",
   "takeshi": {
-    "pnl_today_net_idr": -125756582.78062244,
+    "pnl_today_net_idr": -72667253.40513363,
     "nominal_entry_today_idr": 317418060017.51917,
     "daily_loss_cap_idr": 5000000000.0,
-    "daily_loss_used_idr": 125756582.78062244,
-    "daily_loss_cap_usage_pct": 2.5151316556124486,
+    "daily_loss_used_idr": 72667253.40513363,
+    "daily_loss_cap_usage_pct": 1.4533450681026727,
     "active_stop_risk_idr": 872921730.7814453,
     "portfolio_risk_cap_idr": 20000000000.0
   },
-  "price": 3527.21,
-  "price_time": "2026-12-30T15:44:59.999000+00:00",
-  "equity_idr": 999874243417.2194,
+  "price": 3526.62,
+  "price_time": "2026-12-30T15:49:59.999000+00:00",
+  "equity_idr": 999927332746.5948,
   "cash_idr": 968258193998.248,
-  "total_pnl_idr": -125756582.78062244,
+  "total_pnl_idr": -72667253.40513363,
   "position": {
     "symbol": "PAXGUSDT",
     "side": "SHORT",
     "entry": 3529.34,
-    "mark_price": 3527.21,
+    "mark_price": 3526.62,
     "stop_loss": 3535.5135035949074,
     "take_profit": 3519.050827341821,
     "qty": 5621.059107678758,
@@ -46,7 +46,7 @@
       "Candle konfirmasi bearish"
     ],
     "entry_hour_wib": 22,
-    "unrealized_pnl_idr": -125756582.78062244
+    "unrealized_pnl_idr": -72667253.40513363
   },
   "trades": [
     {
@@ -243,7 +243,7 @@
   "decision": {
     "status": "WAIT",
     "score": 85,
-    "summary": "Trend M15 bearish / Trend H1 bearish / Trend H4 bearish / RSI mendukung SELL / ADX menunjukkan tren / Harga di bawah EMA20 / Candle konfirmasi bearish / Entry ditolak: harga terlalu jauh dari EMA20 / Entry ditolak: volume belum konfirmasi (0.92x) / Entry ditolak: belum ada breakout struktur 5 candle",
+    "summary": "Trend M15 bearish / Trend H1 bearish / Trend H4 bearish / RSI mendukung SELL / ADX menunjukkan tren / Harga di bawah EMA20 / Candle konfirmasi bearish / Entry ditolak: harga terlalu jauh dari EMA20 / Entry ditolak: belum ada breakout struktur 5 candle",
     "market_agent": "Multi-timeframe trend & momentum",
     "evaluator": "Closed-candle confluence scorer",
     "risk_agent": "Tidak ada posisi baru.",
@@ -257,7 +257,6 @@
       "Harga di bawah EMA20",
       "Candle konfirmasi bearish",
       "Entry ditolak: harga terlalu jauh dari EMA20",
-      "Entry ditolak: volume belum konfirmasi (0.92x)",
       "Entry ditolak: belum ada breakout struktur 5 candle"
     ]
   },
@@ -269,20 +268,20 @@
   },
   "risk_controls": {
     "one_position_only": true,
-    "daily_loss_pct": 0.012575658278062243,
+    "daily_loss_pct": 0.007266725340513363,
     "drawdown_pct": 0.0,
     "entry_locked": false,
     "paper_only": true,
     "entry_extension_limit_atr": 0.75,
     "daily_loss_cap_idr": 5000000000.0,
-    "daily_loss_used_idr": 125756582.78062244
+    "daily_loss_used_idr": 72667253.40513363
   },
   "risk_monitor": {
     "used_margin_idr": 31741806001.75192,
-    "floating_pnl_idr": -125756582.78062244,
-    "equity_with_floating_idr": 999874243417.2194,
-    "free_margin_idr": 968132437415.4674,
-    "margin_level_pct": 3150.0231693244973,
+    "floating_pnl_idr": -72667253.40513363,
+    "equity_with_floating_idr": 999927332746.5948,
+    "free_margin_idr": 968185526744.8429,
+    "margin_level_pct": 3150.190422975322,
     "status": "SAFE",
     "margin_call_level_pct": 100.0,
     "stop_out_level_pct": 50.0
@@ -472,7 +471,7 @@
       "symbol": "PAXGUSDT",
       "side": "SHORT",
       "entry": 3529.34,
-      "mark_price": 3527.21,
+      "mark_price": 3526.62,
       "stop_loss": 3535.5135035949074,
       "take_profit": 3519.050827341821,
       "qty": 5621.059107678758,
@@ -497,11 +496,11 @@
       ],
       "entry_hour_wib": 22
     },
-    "processed_candle": "2026-12-30T15:44:59.999000+00:00",
+    "processed_candle": "2026-12-30T15:49:59.999000+00:00",
     "day_key": "2026-12-30",
     "day_start_equity_idr": 1000000000000,
     "peak_equity_idr": 1000000000000,
-    "updated_wib": "2026-12-30 22:45:33",
+    "updated_wib": "2026-12-30 22:50:34",
     "pnl_reset_at": "2026-12-29T15:27:00+07:00"
   }
 }
