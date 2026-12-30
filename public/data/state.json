@@ -1,11 +1,11 @@
 {
   "version": 3,
   "symbol": "PAXGUSDT",
-  "updated_wib": "2026-12-30 22:55:30",
+  "updated_wib": "2026-12-30 23:00:42",
   "scan_status": "SUCCESS",
-  "next_scan_wib": "2026-12-30 23:00:30",
+  "next_scan_wib": "2026-12-30 23:05:42",
   "takeshi": {
-    "pnl_today_net_idr": 229671978.29246128,
+    "pnl_today_net_idr": 73103447.59192544,
     "nominal_entry_today_idr": 317418060017.51917,
     "daily_loss_cap_idr": 5000000000.0,
     "daily_loss_used_idr": 0.0,
@@ -13,16 +13,16 @@
     "active_stop_risk_idr": 872921730.7814453,
     "portfolio_risk_cap_idr": 20000000000.0
   },
-  "price": 3523.26,
-  "price_time": "2026-12-30T15:54:59.999000+00:00",
-  "equity_idr": 1000229671978.2925,
+  "price": 3525.0,
+  "price_time": "2026-12-30T15:59:59.999000+00:00",
+  "equity_idr": 1000073103447.5919,
   "cash_idr": 968258193998.248,
-  "total_pnl_idr": 229671978.29246128,
+  "total_pnl_idr": 73103447.59192544,
   "position": {
     "symbol": "PAXGUSDT",
     "side": "SHORT",
     "entry": 3529.34,
-    "mark_price": 3523.26,
+    "mark_price": 3525.0,
     "stop_loss": 3535.5135035949074,
     "take_profit": 3519.050827341821,
     "qty": 5621.059107678758,
@@ -46,7 +46,7 @@
       "Candle konfirmasi bearish"
     ],
     "entry_hour_wib": 22,
-    "unrealized_pnl_idr": 229671978.29246128
+    "unrealized_pnl_idr": 73103447.59192544
   },
   "trades": [
     {
@@ -242,8 +242,8 @@
   },
   "decision": {
     "status": "WAIT",
-    "score": 85,
-    "summary": "Trend M15 bearish / Trend H1 bearish / Trend H4 bearish / RSI mendukung SELL / ADX menunjukkan tren / Harga di bawah EMA20 / Candle konfirmasi bearish / Entry ditolak: harga terlalu jauh dari EMA20 / Entry ditolak: volume belum konfirmasi (0.73x)",
+    "score": 80,
+    "summary": "Trend M15 bearish / Trend H1 bearish / Trend H4 bearish / RSI mendukung SELL / ADX menunjukkan tren / Harga di bawah EMA20 / Entry ditolak: harga terlalu jauh dari EMA20 / Entry ditolak: volume belum konfirmasi (0.89x) / Entry ditolak: belum ada breakout struktur 5 candle",
     "market_agent": "Multi-timeframe trend & momentum",
     "evaluator": "Closed-candle confluence scorer",
     "risk_agent": "Tidak ada posisi baru.",
@@ -255,9 +255,9 @@
       "RSI mendukung SELL",
       "ADX menunjukkan tren",
       "Harga di bawah EMA20",
-      "Candle konfirmasi bearish",
       "Entry ditolak: harga terlalu jauh dari EMA20",
-      "Entry ditolak: volume belum konfirmasi (0.73x)"
+      "Entry ditolak: volume belum konfirmasi (0.89x)",
+      "Entry ditolak: belum ada breakout struktur 5 candle"
     ]
   },
   "settings": {
@@ -278,10 +278,10 @@
   },
   "risk_monitor": {
     "used_margin_idr": 31741806001.75192,
-    "floating_pnl_idr": 229671978.29246128,
-    "equity_with_floating_idr": 1000229671978.2925,
-    "free_margin_idr": 968487865976.5405,
-    "margin_level_pct": 3151.1429183427276,
+    "floating_pnl_idr": 73103447.59192544,
+    "equity_with_floating_idr": 1000073103447.5919,
+    "free_margin_idr": 968331297445.84,
+    "margin_level_pct": 3150.649661813178,
     "status": "SAFE",
     "margin_call_level_pct": 100.0,
     "stop_out_level_pct": 50.0
@@ -471,7 +471,7 @@
       "symbol": "PAXGUSDT",
       "side": "SHORT",
       "entry": 3529.34,
-      "mark_price": 3523.26,
+      "mark_price": 3525.0,
       "stop_loss": 3535.5135035949074,
       "take_profit": 3519.050827341821,
       "qty": 5621.059107678758,
@@ -496,11 +496,11 @@
       ],
       "entry_hour_wib": 22
     },
-    "processed_candle": "2026-12-30T15:54:59.999000+00:00",
+    "processed_candle": "2026-12-30T15:59:59.999000+00:00",
     "day_key": "2026-12-30",
     "day_start_equity_idr": 1000000000000,
     "peak_equity_idr": 1000000000000,
-    "updated_wib": "2026-12-30 22:55:30",
+    "updated_wib": "2026-12-30 23:00:42",
     "pnl_reset_at": "2026-12-29T15:27:00+07:00"
   }
 }
