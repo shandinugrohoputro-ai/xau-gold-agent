@@ -1,9 +1,9 @@
 {
   "version": 3,
   "symbol": "PAXGUSDT",
-  "updated_wib": "2026-12-31 13:55:27",
+  "updated_wib": "2026-12-31 14:00:53",
   "scan_status": "SUCCESS",
-  "next_scan_wib": "2026-12-31 14:00:27",
+  "next_scan_wib": "2026-12-31 14:05:53",
   "takeshi": {
     "pnl_today_net_idr": 0.0,
     "nominal_entry_today_idr": 0.0,
@@ -13,8 +13,8 @@
     "active_stop_risk_idr": 0.0,
     "portfolio_risk_cap_idr": 20000000000.0
   },
-  "price": 3555.5,
-  "price_time": "2026-12-31T06:54:59.999000+00:00",
+  "price": 3554.42,
+  "price_time": "2026-12-31T06:59:59.999000+00:00",
   "equity_idr": 1000608421391.2557,
   "cash_idr": 1000608421391.2557,
   "total_pnl_idr": 608421391.2557373,
@@ -285,8 +285,8 @@
   },
   "decision": {
     "status": "WAIT",
-    "score": 70,
-    "summary": "Trend M15 bullish / Momentum M5 bullish / RSI mendukung BUY / ADX menunjukkan tren / Harga di atas EMA20 / Candle konfirmasi bullish / Entry ditolak: harga terlalu jauh dari EMA20 / Entry ditolak: trend M15/H1/H4 tidak searah / Entry ditolak: belum ada breakout struktur 5 candle",
+    "score": 65,
+    "summary": "Trend M15 bullish / Momentum M5 bullish / RSI mendukung BUY / ADX menunjukkan tren / Harga di atas EMA20 / Entry ditolak: trend M15/H1/H4 tidak searah / Entry ditolak: belum ada breakout struktur 5 candle",
     "market_agent": "Multi-timeframe trend & momentum",
     "evaluator": "Closed-candle confluence scorer",
     "risk_agent": "Tidak ada posisi baru.",
@@ -297,8 +297,6 @@
       "RSI mendukung BUY",
       "ADX menunjukkan tren",
       "Harga di atas EMA20",
-      "Candle konfirmasi bullish",
-      "Entry ditolak: harga terlalu jauh dari EMA20",
       "Entry ditolak: trend M15/H1/H4 tidak searah",
       "Entry ditolak: belum ada breakout struktur 5 candle"
     ]
@@ -555,11 +553,11 @@
       }
     ],
     "position": null,
-    "processed_candle": "2026-12-31T06:54:59.999000+00:00",
+    "processed_candle": "2026-12-31T06:59:59.999000+00:00",
     "day_key": "2026-12-31",
     "day_start_equity_idr": 1000608421391.2557,
     "peak_equity_idr": 1000608421391.2557,
-    "updated_wib": "2026-12-31 13:55:27",
+    "updated_wib": "2026-12-31 14:00:53",
     "pnl_reset_at": "2026-12-29T15:27:00+07:00"
   }
 }
