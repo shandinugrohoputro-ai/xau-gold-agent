@@ -1,9 +1,9 @@
 {
   "version": 3,
   "symbol": "PAXGUSDT",
-  "updated_wib": "2027-01-01 02:30:30",
+  "updated_wib": "2027-01-01 02:35:25",
   "scan_status": "SUCCESS",
-  "next_scan_wib": "2027-01-01 02:35:30",
+  "next_scan_wib": "2027-01-01 02:40:25",
   "takeshi": {
     "pnl_today_net_idr": 0.0,
     "nominal_entry_today_idr": 0.0,
@@ -13,8 +13,8 @@
     "active_stop_risk_idr": 0.0,
     "portfolio_risk_cap_idr": 20000000000.0
   },
-  "price": 3558.07,
-  "price_time": "2026-12-31T19:29:59.999000+00:00",
+  "price": 3558.9,
+  "price_time": "2026-12-31T19:34:59.999000+00:00",
   "equity_idr": 1000608421391.2557,
   "cash_idr": 1000608421391.2557,
   "total_pnl_idr": 608421391.2557373,
@@ -285,13 +285,20 @@
   },
   "decision": {
     "status": "WAIT",
-    "score": 45,
-    "summary": "Belum ada konfluensi arah yang cukup.",
+    "score": 50,
+    "summary": "Trend M15 bullish / Trend H1 bullish / Momentum M5 bullish / Candle konfirmasi bullish / Entry ditolak: trend M15/H1/H4 tidak searah / Entry ditolak: belum ada breakout struktur 5 candle",
     "market_agent": "Multi-timeframe trend & momentum",
     "evaluator": "Closed-candle confluence scorer",
     "risk_agent": "Tidak ada posisi baru.",
-    "side": "NONE",
-    "reasons": []
+    "side": "LONG",
+    "reasons": [
+      "Trend M15 bullish",
+      "Trend H1 bullish",
+      "Momentum M5 bullish",
+      "Candle konfirmasi bullish",
+      "Entry ditolak: trend M15/H1/H4 tidak searah",
+      "Entry ditolak: belum ada breakout struktur 5 candle"
+    ]
   },
   "settings": {
     "starting_capital_idr": 1000000000000,
@@ -545,11 +552,11 @@
       }
     ],
     "position": null,
-    "processed_candle": "2026-12-31T19:29:59.999000+00:00",
+    "processed_candle": "2026-12-31T19:34:59.999000+00:00",
     "day_key": "2027-01-01",
     "day_start_equity_idr": 1000608421391.2557,
     "peak_equity_idr": 1000608421391.2557,
-    "updated_wib": "2027-01-01 02:30:30",
+    "updated_wib": "2027-01-01 02:35:25",
     "pnl_reset_at": "2026-12-29T15:27:00+07:00"
   }
 }
