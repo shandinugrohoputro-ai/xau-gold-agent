@@ -1,9 +1,9 @@
 {
   "version": 3,
   "symbol": "PAXGUSDT",
-  "updated_wib": "2027-01-01 02:45:24",
+  "updated_wib": "2027-01-01 02:50:31",
   "scan_status": "SUCCESS",
-  "next_scan_wib": "2027-01-01 02:50:24",
+  "next_scan_wib": "2027-01-01 02:55:31",
   "takeshi": {
     "pnl_today_net_idr": 0.0,
     "nominal_entry_today_idr": 0.0,
@@ -13,8 +13,8 @@
     "active_stop_risk_idr": 0.0,
     "portfolio_risk_cap_idr": 20000000000.0
   },
-  "price": 3556.63,
-  "price_time": "2026-12-31T19:44:59.999000+00:00",
+  "price": 3555.9,
+  "price_time": "2026-12-31T19:49:59.999000+00:00",
   "equity_idr": 1000608421391.2557,
   "cash_idr": 1000608421391.2557,
   "total_pnl_idr": 608421391.2557373,
@@ -545,11 +545,11 @@
       }
     ],
     "position": null,
-    "processed_candle": "2026-12-31T19:44:59.999000+00:00",
+    "processed_candle": "2026-12-31T19:49:59.999000+00:00",
     "day_key": "2027-01-01",
     "day_start_equity_idr": 1000608421391.2557,
     "peak_equity_idr": 1000608421391.2557,
-    "updated_wib": "2027-01-01 02:45:24",
+    "updated_wib": "2027-01-01 02:50:31",
     "pnl_reset_at": "2026-12-29T15:27:00+07:00"
   }
 }
