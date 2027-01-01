@@ -1,9 +1,9 @@
 {
   "version": 3,
   "symbol": "PAXGUSDT",
-  "updated_wib": "2027-01-02 01:55:25",
+  "updated_wib": "2027-01-02 02:00:32",
   "scan_status": "SUCCESS",
-  "next_scan_wib": "2027-01-02 02:00:25",
+  "next_scan_wib": "2027-01-02 02:05:32",
   "takeshi": {
     "pnl_today_net_idr": 0.0,
     "nominal_entry_today_idr": 0.0,
@@ -14,7 +14,7 @@
     "portfolio_risk_cap_idr": 20000000000.0
   },
   "price": 3555.92,
-  "price_time": "2027-01-01T18:54:59.999000+00:00",
+  "price_time": "2027-01-01T18:59:59.999000+00:00",
   "equity_idr": 1000608421391.2557,
   "cash_idr": 1000608421391.2557,
   "total_pnl_idr": 608421391.2557373,
@@ -286,7 +286,7 @@
   "decision": {
     "status": "WAIT",
     "score": 60,
-    "summary": "Trend H1 bullish / Momentum M5 bullish / RSI mendukung BUY / ADX menunjukkan tren / Candle konfirmasi bullish / Entry ditolak: trend M15/H1/H4 tidak searah / Entry ditolak: volume belum konfirmasi (0.03x) / Entry ditolak: belum ada breakout struktur 5 candle",
+    "summary": "Trend H1 bullish / Momentum M5 bullish / RSI mendukung BUY / ADX menunjukkan tren / Candle konfirmasi bullish / Entry ditolak: trend M15/H1/H4 tidak searah / Entry ditolak: volume belum konfirmasi (0.02x) / Entry ditolak: belum ada breakout struktur 5 candle",
     "market_agent": "Multi-timeframe trend & momentum",
     "evaluator": "Closed-candle confluence scorer",
     "risk_agent": "Tidak ada posisi baru.",
@@ -298,7 +298,7 @@
       "ADX menunjukkan tren",
       "Candle konfirmasi bullish",
       "Entry ditolak: trend M15/H1/H4 tidak searah",
-      "Entry ditolak: volume belum konfirmasi (0.03x)",
+      "Entry ditolak: volume belum konfirmasi (0.02x)",
       "Entry ditolak: belum ada breakout struktur 5 candle"
     ]
   },
@@ -554,11 +554,11 @@
       }
     ],
     "position": null,
-    "processed_candle": "2027-01-01T18:54:59.999000+00:00",
+    "processed_candle": "2027-01-01T18:59:59.999000+00:00",
     "day_key": "2027-01-02",
     "day_start_equity_idr": 1000608421391.2557,
     "peak_equity_idr": 1000608421391.2557,
-    "updated_wib": "2027-01-02 01:55:25",
+    "updated_wib": "2027-01-02 02:00:32",
     "pnl_reset_at": "2026-12-29T15:27:00+07:00"
   }
 }
