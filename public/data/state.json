@@ -1,9 +1,9 @@
 {
   "version": 3,
   "symbol": "PAXGUSDT",
-  "updated_wib": "2027-01-02 10:40:29",
+  "updated_wib": "2027-01-02 10:45:25",
   "scan_status": "SUCCESS",
-  "next_scan_wib": "2027-01-02 10:45:29",
+  "next_scan_wib": "2027-01-02 10:50:25",
   "takeshi": {
     "pnl_today_net_idr": 0.0,
     "nominal_entry_today_idr": 0.0,
@@ -13,8 +13,8 @@
     "active_stop_risk_idr": 0.0,
     "portfolio_risk_cap_idr": 20000000000.0
   },
-  "price": 3532.84,
-  "price_time": "2027-01-02T03:39:59.999000+00:00",
+  "price": 3534.03,
+  "price_time": "2027-01-02T03:44:59.999000+00:00",
   "equity_idr": 1000608421391.2557,
   "cash_idr": 1000608421391.2557,
   "total_pnl_idr": 608421391.2557373,
@@ -285,8 +285,8 @@
   },
   "decision": {
     "status": "WAIT",
-    "score": 100,
-    "summary": "Trend M15 bearish / Trend H1 bearish / Trend H4 bearish / Momentum M5 bearish / RSI mendukung SELL / ADX menunjukkan tren / Harga di bawah EMA20 / Candle konfirmasi bearish / Entry ditolak: harga terlalu jauh dari EMA20 / Entry ditolak: volume belum konfirmasi (0.06x) / Entry ditolak: belum ada breakout struktur 5 candle",
+    "score": 95,
+    "summary": "Trend M15 bearish / Trend H1 bearish / Trend H4 bearish / Momentum M5 bearish / RSI mendukung SELL / ADX menunjukkan tren / Harga di bawah EMA20 / Entry ditolak: volume belum konfirmasi (0.21x) / Entry ditolak: belum ada breakout struktur 5 candle",
     "market_agent": "Multi-timeframe trend & momentum",
     "evaluator": "Closed-candle confluence scorer",
     "risk_agent": "Tidak ada posisi baru.",
@@ -299,9 +299,7 @@
       "RSI mendukung SELL",
       "ADX menunjukkan tren",
       "Harga di bawah EMA20",
-      "Candle konfirmasi bearish",
-      "Entry ditolak: harga terlalu jauh dari EMA20",
-      "Entry ditolak: volume belum konfirmasi (0.06x)",
+      "Entry ditolak: volume belum konfirmasi (0.21x)",
       "Entry ditolak: belum ada breakout struktur 5 candle"
     ]
   },
@@ -557,11 +555,11 @@
       }
     ],
     "position": null,
-    "processed_candle": "2027-01-02T03:39:59.999000+00:00",
+    "processed_candle": "2027-01-02T03:44:59.999000+00:00",
     "day_key": "2027-01-02",
     "day_start_equity_idr": 1000608421391.2557,
     "peak_equity_idr": 1000608421391.2557,
-    "updated_wib": "2027-01-02 10:40:29",
+    "updated_wib": "2027-01-02 10:45:25",
     "pnl_reset_at": "2026-12-29T15:27:00+07:00"
   }
 }
